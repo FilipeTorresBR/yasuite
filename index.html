@@ -19,853 +19,179 @@
     <link rel="stylesheet" href="./styles/tokens.css" />
     <link rel="stylesheet" href="./styles/layout.css" />
     <link rel="stylesheet" href="./styles/components.css" />
+    <link rel="stylesheet" href="./styles/calendar.css" />
+    <link rel="stylesheet" href="./styles/weather.css" />
     <link rel="stylesheet" href="./styles/theme-drawer.css" />
 </head>
-
 <body>
-    <!-- Wallpaper de ícones SVG repetidos em segundo plano -->
-    <div id="wallpaperLayer" class="wallpaper-layer" aria-hidden="true"></div>
+  <div id="wallpaperLayer" class="wallpaper-layer" aria-hidden="true"></div>
 
-    <div class="app-shell">
-        <!-- Backdrop para Drawer Mobile e Tema -->
-        <div id="globalBackdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <div id="globalBackdrop" class="sidebar-backdrop"></div>
 
-        <!-- ======================================================================
-         MENU LATERAL ESQUERDO (COLAPSÁVEL + HAMBÚRGUER)
-         ====================================================================== -->
-        <aside id="appSidebar" class="sidebar" aria-label="Navegação principal">
-            <div class="sidebar-header">
-                <div class="brand">
-                    <div class="brand-mark">§</div>
-                    <div class="brand-text">
-                        <span class="brand-title">Yasuite</span>
-                        <span class="brand-sub">Suíte de Ferramentas</span>
-                    </div>
-                </div>
-                <button type="button" id="desktopSidebarToggle" class="hamburger-btn" title="Recolher/Expandir menu"
-                    aria-label="Alternar menu lateral">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round">
-                        <line x1="3" y1="6" x2="21" y2="6"></line>
-                        <line x1="3" y1="12" x2="21" y2="12"></line>
-                        <line x1="3" y1="18" x2="21" y2="18"></line>
-                    </svg>
-                </button>
-            </div>
+    <!-- MENU LATERAL FIXO (SHELL) -->
+    <aside id="appSidebar" class="sidebar" aria-label="Navegação principal">
+      <div class="sidebar-header">
+        <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 4l7 9 7-9" />
+          <path d="M12 13v7" />
+          <circle cx="17.5" cy="17.5" r="1.5" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
 
-            <div class="sidebar-body">
-                <!-- Seção 1: Leque de Ferramentas -->
-                <div>
-                    <div class="nav-group-label">Ferramentas</div>
-                    <ul class="nav-list">
-                        <li>
-                            <button type="button" class="nav-item active" data-route="inicio" title="Início">
-                                <span class="nav-icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round" class="lucide lucide-house preview-icon">
-                                        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
-                                        <path
-                                            d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                                    </svg>
-                                </span>
-                                <span class="nav-label">Início</span>
-                            </button>
-                        </li>
-                        <li>
-                            <button type="button" class="nav-item" data-route="calculadora"
-                                title="Calculadora de Prazos">
-                                <span class="nav-icon">01</span>
-                                <span class="nav-label">Calculadora de Prazos</span>
-                            </button>
-                        </li>
-                    </ul>
-                </div>
+  <div class="brand-text">
+    <span class="brand-title"><span class="brand-yas">Yas</span><span class="brand-suite">uite</span></span>
+    <span class="brand-sub">Execução Penal</span>
+  </div>
+</div>
 
-                <!-- Seção 2: Atalhos Rápidos das 7 Calculadoras -->
-                <div id="sidebarAnchorsGroup" style="display:none;">
-                    <div class="nav-group-label">Operações</div>
-                    <ul class="nav-list">
-                        <li>
-                            <a href="#card-soma" class="nav-item anchor-link" title="Soma">
-                                <span class="nav-icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round" class="lucide lucide-plus preview-icon">
-                                        <path d="M5 12h14" />
-                                        <path d="M12 5v14" />
-                                    </svg>
-                                </span>
-                                <span class="nav-label">Soma</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#card-subtracao" class="nav-item anchor-link" title="Subtração">
-                                <span class="nav-icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round" class="lucide lucide-minus preview-icon">
-                                        <path d="M5 12h14" />
-                                    </svg>
-                                </span>
-                                <span class="nav-label">Subtração</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#card-multiplicacao" class="nav-item anchor-link" title="Multiplicação">
-                                <span class="nav-icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round" class="lucide lucide-x preview-icon">
-                                        <path d="M18 6 6 18" />
-                                        <path d="m6 6 12 12" />
-                                    </svg>
-                                </span>
-                                <span class="nav-label">Multiplicação</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#card-divisao" class="nav-item anchor-link" title="Divisão">
-                                <span class="nav-icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round" class="lucide lucide-divide preview-icon">
-                                        <circle cx="12" cy="6" r="1" />
-                                        <line x1="5" x2="19" y1="12" y2="12" />
-                                        <circle cx="12" cy="18" r="1" />
-                                    </svg>
-                                </span>
-                                <span class="nav-label">Divisão</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#card-fracao" class="nav-item anchor-link" title="Fração">
-                                <span class="nav-icon">⅔</span>
-                                <span class="nav-label">Fração</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#card-prazo-data" class="nav-item anchor-link" title="Prazo + data">
-                                <span class="nav-icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round" class="lucide lucide-calendar-plus preview-icon">
-                                        <path d="M16 18h6" />
-                                        <path d="M16 2v3" />
-                                        <path d="M19 15v6" />
-                                        <path d="M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3" />
-                                        <path d="M3 9h18" />
-                                        <path d="M8 2v3" />
-                                    </svg>
-                                </span>
-                                <span class="nav-label">Prazo + data</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#card-diferenca-datas" class="nav-item anchor-link" title="Diferença de datas">
-                                <span class="nav-icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                        stroke-linejoin="round" class="lucide lucide-calendar-minus preview-icon">
-                                        <path d="M16 18h6" />
-                                        <path d="M16 2v3" />
-                                        <path d="M21 14V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3" />
-                                        <path d="M3 9h18" />
-                                        <path d="M8 2v3" />
-                                    </svg>
-                                </span>
-                                <span class="nav-label">Diferença de datas</span>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
+        
+        <button type="button" id="desktopSidebarToggle" class="hamburger-btn" title="Recolher/Expandir menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu">
+            <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
 
-            <!-- Rodapé: Botão Aparência & Temas -->
-            <div class="sidebar-footer">
-                <button type="button" id="openThemeDrawerBtn" class="nav-item" title="Aparência e Temas">
-                    <span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette preview-icon">
-                            <path
-                                d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" />
-                            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
-                            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
-                            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
-                            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
-                        </svg></span>
-                    <span class="nav-label">Aparência &amp; Temas</span>
-                </button>
-            </div>
-        </aside>
-
-        <!-- ======================================================================
-         ÁREA DE CONTEÚDO PRINCIPAL
-         ====================================================================== -->
-        <div class="main-wrapper">
-            <!-- Barra Superior Mobile -->
-            <header class="mobile-topbar">
-                <div style="display:flex; align-items:center; gap:10px;">
-                    <button type="button" id="mobileMenuBtn" class="hamburger-btn" aria-label="Abrir menu">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round">
-                            <line x1="3" y1="6" x2="21" y2="6"></line>
-                            <line x1="3" y1="12" x2="21" y2="12"></line>
-                            <line x1="3" y1="18" x2="21" y2="18"></line>
-                        </svg>
-                    </button>
-                    <span style="font-weight:600; font-size:14px;">Execução Penal</span>
-                </div>
-                <button type="button" id="mobileThemeBtn" class="btn-clear"
-                    style="border-color:var(--border-subtle);">Temas</button>
-            </header>
-
-            <main class="content-container">
-                <!-- Cabeçalho da Página (exibido nas ferramentas) -->
-                <div id="toolPageHeader" class="page-header" style="display:none;">
-                    <div class="page-title-row">
-                        <h1 id="mainPageTitle" class="page-title">Calculadora de Execução Penal</h1>
-                    </div>
-                    <p id="mainPageSubtitle" class="page-subtitle">
-                        Cálculos de penas, frações, progressão de regime e datas.
-                    </p>
-
-                    <!-- Barra de Ancoragem Rápida -->
-                    <nav id="quickJumpBar" class="quick-jump-bar" aria-label="Atalhos das calculadoras">
-                        <a href="#card-soma" class="jump-pill">Soma</a>
-                        <a href="#card-subtracao" class="jump-pill">Subtração</a>
-                        <a href="#card-multiplicacao" class="jump-pill">Multiplicação</a>
-                        <a href="#card-divisao" class="jump-pill">Divisão</a>
-                        <a href="#card-fracao" class="jump-pill">Fração</a>
-                        <a href="#card-prazo-data" class="jump-pill">Prazo + data</a>
-                        <a href="#card-diferenca-datas" class="jump-pill">Diferença de datas</a>
-                    </nav>
-                </div>
-
-                <!-- ====================================================================
-             ROTA 0: TELA INICIAL (BOAS-VINDAS YAS, RELÓGIO, CALENDÁRIO & CLIMA)
-             ==================================================================== -->
-                <section id="route-inicio" class="home-dashboard" aria-label="Tela inicial">
-                    <!-- Cartão de Saudação e Relógio -->
-                    <div class="home-hero-card">
-                        <div>
-                            <div id="homeFullDate" class="greeting-eyebrow">Carregando data...</div>
-                            <h1 id="homeGreetingTitle" class="greeting-title">Boa tarde, Yas</h1>
-                            <p class="greeting-sub"></p>
-                        </div>
-
-                        <div class="clock-widget" aria-label="Relógio atual">
-                            <div class="clock-time">
-                                <span id="homeClockHM">--:--</span><span id="homeClockSec"
-                                    class="clock-seconds">:--</span>
-                            </div>
-                            <div id="homeClockDayShort" class="clock-date-short">--/--/----</div>
-                        </div>
-                    </div>
-
-                    <!-- Grid: Calendário Mensal + Previsão do Tempo (Componentes Isolados) -->
-                    <div class="home-widgets-grid">
-                        <div id="calendarWidgetSlot"></div>
-                        <div id="weatherWidgetSlot"></div>
-                    </div>
-
-                    <!-- Acesso Rápido às Ferramentas -->
-                    <article class="home-shortcuts-card" aria-label="Acesso rápido">
-                        <div class="widget-header">
-                            <h2 class="widget-title">Acesso Rápido</h2>
-                            <button type="button" id="openFullCalcBtn" class="cal-nav-btn">Abrir todas</button>
-                        </div>
-
-                        <div class="shortcuts-grid">
-                            <button type="button" class="shortcut-tile" data-jump-card="card-soma">
-                                <span class="shortcut-sym">+</span>
-                                <div>
-                                    <div class="shortcut-info-title">Soma de Prazos</div>
-                                    <div class="shortcut-info-sub"></div>
-                                </div>
-                            </button>
-                            <button type="button" class="shortcut-tile" data-jump-card="card-subtracao">
-                                <span class="shortcut-sym">−</span>
-                                <div>
-                                    <div class="shortcut-info-title">Subtração</div>
-                                    <div class="shortcut-info-sub"></div>
-                                </div>
-                            </button>
-                            <button type="button" class="shortcut-tile" data-jump-card="card-fracao">
-                                <span class="shortcut-sym">⅔</span>
-                                <div>
-                                    <div class="shortcut-info-title">Fração / LEP</div>
-                                    <div class="shortcut-info-sub"></div>
-                                </div>
-                            </button>
-                            <button type="button" class="shortcut-tile" data-jump-card="card-prazo-data">
-                                <span class="shortcut-sym">→</span>
-                                <div>
-                                    <div class="shortcut-info-title">Prazo + Data</div>
-                                    <div class="shortcut-info-sub"></div>
-                                </div>
-                            </button>
-                            <button type="button" class="shortcut-tile" data-jump-card="card-diferenca-datas">
-                                <span class="shortcut-sym">↔</span>
-                                <div>
-                                    <div class="shortcut-info-title">Diferença de Datas</div>
-                                    <div class="shortcut-info-sub"></div>
-                                </div>
-                            </button>
-                        </div>
-                    </article>
-                </section>
-
-                <!-- ====================================================================
-             ROTA 1: CALCULADORA DE PRAZOS (AS 7 FERRAMENTAS)
-             ==================================================================== -->
-                <div id="route-calculadora" style="display:none;">
-
-                    <!-- BLOCO 1: OPERAÇÕES COM PRAZOS -->
-                    <section class="calc-section" aria-labelledby="sec-prazos">
-                        <div class="section-header">
-                            <h2 id="sec-prazos" class="section-title">Operações com prazos</h2>
-                            <p class="section-desc">soma, subtração, multiplicação, divisão e fração</p>
-                        </div>
-
-                        <div class="cards-grid">
-
-                            <!-- 1. SOMA (+) -->
-                            <article id="card-soma" class="calc-card">
-                                <div class="card-head">
-                                    <div class="card-title-group">
-                                        <div class="symbol-box">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                                stroke-linecap="round" stroke-linejoin="round"
-                                                class="lucide lucide-plus preview-icon">
-                                                <path d="M5 12h14" />
-                                                <path d="M12 5v14" />
-                                            </svg>
-                                        </div>
-                                        <div>
-                                            <h3 class="card-title">Soma</h3>
-                                            <p class="card-desc">Some penas ou prazos.</p>
-                                        </div>
-                                    </div>
-                                    <button type="button" id="clearSomaBtn" class="btn-clear">Limpar</button>
-                                </div>
-
-                                <div class="card-body">
-                                    <div id="somaInputs" class="inputs-stack"></div>
-                                    <button type="button" id="addSomaBtn" class="btn-add-row">+ Adicionar prazo</button>
-                                </div>
-
-                                <div class="card-footer">
-                                    <div class="result-block">
-                                        <span class="result-label">Resultado</span>
-                                        <span id="resSoma" class="result-value">0a0m0d</span>
-                                    </div>
-                                    <button type="button" class="btn-copy" data-copy="resSoma">Copiar</button>
-                                </div>
-                            </article>
-
-                            <!-- 2. SUBTRAÇÃO (−) -->
-                            <article id="card-subtracao" class="calc-card">
-                                <div class="card-head">
-                                    <div class="card-title-group">
-                                        <div class="symbol-box">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                                stroke-linecap="round" stroke-linejoin="round"
-                                                class="lucide lucide-minus preview-icon">
-                                                <path d="M5 12h14" />
-                                            </svg>
-                                        </div>
-                                        <div>
-                                            <h3 class="card-title">Subtração</h3>
-                                            <p class="card-desc">Do 1º prazo, subtrai os demais.</p>
-                                        </div>
-                                    </div>
-                                    <button type="button" id="clearSubBtn" class="btn-clear">Limpar</button>
-                                </div>
-
-                                <div class="card-body">
-                                    <div id="subInputs" class="inputs-stack"></div>
-                                    <button type="button" id="addSubBtn" class="btn-add-row">+ Adicionar prazo</button>
-                                </div>
-
-                                <div class="card-footer">
-                                    <div class="result-block">
-                                        <span class="result-label">Resultado</span>
-                                        <span id="resSub" class="result-value">0a0m0d</span>
-                                        <span id="warnSub" class="result-warning">Subtrações excedem o 1º prazo
-                                            (zerado).</span>
-                                    </div>
-                                    <button type="button" class="btn-copy" data-copy="resSub">Copiar</button>
-                                </div>
-                            </article>
-
-                            <!-- 3. MULTIPLICAÇÃO (×) -->
-                            <article id="card-multiplicacao" class="calc-card">
-                                <div class="card-head">
-                                    <div class="card-title-group">
-                                        <div class="symbol-box">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                                stroke-linecap="round" stroke-linejoin="round"
-                                                class="lucide lucide-x preview-icon">
-                                                <path d="M18 6 6 18" />
-                                                <path d="m6 6 12 12" />
-                                            </svg>
-                                        </div>
-                                        <div>
-                                            <h3 class="card-title">Multiplicação</h3>
-                                            <p class="card-desc">Soma os prazos e multiplica pelo fator.</p>
-                                        </div>
-                                    </div>
-                                    <button type="button" id="clearMultBtn" class="btn-clear">Limpar</button>
-                                </div>
-
-                                <div class="card-body">
-                                    <div id="multInputs" class="inputs-stack"></div>
-                                    <button type="button" id="addMultBtn" class="btn-add-row">+ Adicionar prazo</button>
-
-                                    <div class="summary-strip">
-                                        <span>Soma dos prazos:</span>
-                                        <strong id="somaMult">0a0m0d</strong>
-                                    </div>
-
-                                    <div>
-                                        <label for="fatorMult" class="field-label">Multiplicar por</label>
-                                        <input type="text" id="fatorMult" class="text-input" placeholder="ex.: 2 ou 1.5"
-                                            inputmode="decimal" />
-                                    </div>
-                                </div>
-
-                                <div class="card-footer">
-                                    <div class="result-block">
-                                        <span class="result-label">Resultado</span>
-                                        <span id="resMult" class="result-value">0a0m0d</span>
-                                    </div>
-                                    <button type="button" class="btn-copy" data-copy="resMult">Copiar</button>
-                                </div>
-                            </article>
-
-                            <!-- 4. DIVISÃO (÷) -->
-                            <article id="card-divisao" class="calc-card">
-                                <div class="card-head">
-                                    <div class="card-title-group">
-                                        <div class="symbol-box">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                                stroke-linecap="round" stroke-linejoin="round"
-                                                class="lucide lucide-divide preview-icon">
-                                                <circle cx="12" cy="6" r="1" />
-                                                <line x1="5" x2="19" y1="12" y2="12" />
-                                                <circle cx="12" cy="18" r="1" />
-                                            </svg>
-                                        </div>
-                                        <div>
-                                            <h3 class="card-title">Divisão</h3>
-                                            <p class="card-desc">Soma os prazos e divide pelo divisor.</p>
-                                        </div>
-                                    </div>
-                                    <button type="button" id="clearDivBtn" class="btn-clear">Limpar</button>
-                                </div>
-
-                                <div class="card-body">
-                                    <div id="divInputs" class="inputs-stack"></div>
-                                    <button type="button" id="addDivBtn" class="btn-add-row">+ Adicionar prazo</button>
-
-                                    <div class="summary-strip">
-                                        <span>Soma dos prazos:</span>
-                                        <strong id="somaDiv">0a0m0d</strong>
-                                    </div>
-
-                                    <div>
-                                        <label for="divisorInput" class="field-label">Dividir por</label>
-                                        <input type="number" id="divisorInput" class="text-input"
-                                            placeholder="ex.: 2, 3, 6" step="any" min="0.0001" />
-                                    </div>
-                                </div>
-
-                                <div class="card-footer">
-                                    <div class="result-block">
-                                        <span class="result-label">Resultado</span>
-                                        <span id="resDiv" class="result-value">0a0m0d</span>
-                                    </div>
-                                    <button type="button" class="btn-copy" data-copy="resDiv">Copiar</button>
-                                </div>
-                            </article>
-
-                            <!-- 5. FRAÇÃO (⅔) -->
-                            <article id="card-fracao" class="calc-card card-span-full">
-                                <div class="card-head">
-                                    <div class="card-title-group">
-                                        <div class="symbol-box">⅔</div>
-                                        <div>
-                                            <h3 class="card-title">Fração</h3>
-                                            <p class="card-desc">Aplica uma fração ou percentual.</p>
-                                        </div>
-                                    </div>
-                                    <button type="button" id="clearFracBtn" class="btn-clear">Limpar</button>
-                                </div>
-
-                                <div class="card-body">
-                                    <div class="fraction-layout">
-                                        <!-- Esquerda: Prazos + Fração manual -->
-                                        <div style="display:flex; flex-direction:column; gap:14px;">
-                                            <div>
-                                                <label class="field-label">Prazos</label>
-                                                <div id="fracInputs" class="inputs-stack" style="margin-bottom:8px;">
-                                                </div>
-                                                <button type="button" id="addFracBtn" class="btn-add-row">+ Adicionar
-                                                    prazo</button>
-                                            </div>
-
-                                            <div class="summary-strip">
-                                                <span>Soma dos prazos:</span>
-                                                <strong id="somaFrac">0a0m0d</strong>
-                                            </div>
-
-                                            <div>
-                                                <label class="field-label">Fração</label>
-                                                <div class="fraction-manual-box">
-                                                    <input type="number" id="fracNum" class="text-input"
-                                                        placeholder="Num." min="0" step="any" aria-label="Numerador" />
-                                                    <span class="fraction-slash">/</span>
-                                                    <input type="number" id="fracDen" class="text-input"
-                                                        placeholder="Den." min="0.0001" step="any"
-                                                        aria-label="Denominador" />
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <!-- Direita: Frações CP & Percentuais LEP -->
-                                        <div class="presets-groups">
-                                            <div>
-                                                <div class="preset-group-title">Frações (CP, decretos e regras
-                                                    anteriores)</div>
-                                                <div id="fracPresetsGrid" class="chips-grid"></div>
-                                            </div>
-
-                                            <div>
-                                                <div class="preset-group-title">Percentuais (LEP, art. 112)</div>
-                                                <div id="percPresetsGrid" class="chips-grid"></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="card-footer">
-                                    <div class="result-block">
-                                        <span class="result-label">Resultado da fração</span>
-                                        <span id="resFrac" class="result-value">0a0m0d</span>
-                                    </div>
-                                    <button type="button" class="btn-copy" data-copy="resFrac">Copiar</button>
-                                </div>
-                            </article>
-
-                        </div>
-                    </section>
-
-                    <!-- BLOCO 2: OPERAÇÕES COM DATAS -->
-                    <section class="calc-section" aria-labelledby="sec-datas">
-                        <div class="section-header">
-                            <h2 id="sec-datas" class="section-title">Operações com datas</h2>
-                            <p class="section-desc"></p>
-                        </div>
-
-                        <div class="cards-grid">
-
-                            <!-- 6. SOMA DE PRAZO À DATA (→) -->
-                            <article id="card-prazo-data" class="calc-card">
-                                <div class="card-head">
-                                    <div class="card-title-group">
-                                        <div class="symbol-box">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                                stroke-linecap="round" stroke-linejoin="round"
-                                                class="lucide lucide-calendar-plus preview-icon">
-                                                <path d="M16 18h6" />
-                                                <path d="M16 2v3" />
-                                                <path d="M19 15v6" />
-                                                <path
-                                                    d="M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3" />
-                                                <path d="M3 9h18" />
-                                                <path d="M8 2v3" />
-                                            </svg>
-                                        </div>
-                                        <div>
-                                            <h3 class="card-title">Soma de prazo à data</h3>
-                                            <p class="card-desc">Data inicial + prazos = data final.</p>
-                                        </div>
-                                    </div>
-                                    <button type="button" id="clearPrazoDataBtn" class="btn-clear">Limpar</button>
-                                </div>
-
-                                <div class="card-body">
-                                    <div>
-                                        <label for="dataInicialInput" class="field-label">Data inicial</label>
-                                        <div class="date-field-wrap">
-                                            <input type="text" id="dataInicialInput" class="text-input"
-                                                placeholder="dd/mm/aaaa" maxlength="10" inputmode="numeric" />
-                                            <input type="date" id="dataInicialNative" class="native-date-picker"
-                                                aria-label="Selecionar data no calendário" />
-                                        </div>
-                                    </div>
-
-                                    <div>
-                                        <label class="field-label">Prazos</label>
-                                        <div id="prazoDataInputs" class="inputs-stack" style="margin-bottom:8px;"></div>
-                                        <button type="button" id="addPrazoDataBtn" class="btn-add-row">+ Adicionar
-                                            prazo</button>
-                                    </div>
-
-                                    <div class="summary-strip">
-                                        <span>Soma dos prazos:</span>
-                                        <strong id="somaPrazoData">0a0m0d</strong>
-                                    </div>
-
-                                    <div>
-                                        <span class="field-label">Resultado</span>
-                                        <div class="dual-date-results">
-                                            <div class="date-res-box">
-                                                <span class="result-label">Data final (soma direta)</span>
-                                                <div id="resDataDireta" class="result-value">—</div>
-                                            </div>
-                                            <div class="date-res-box highlight">
-                                                <span class="result-label">Contando o 1º dia (−1 dia)</span>
-                                                <div id="resDataPenal" class="result-value">—</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="card-footer">
-                                    <div class="result-block">
-                                        <span class="result-label">Término (cômputo penal)</span>
-                                        <span id="resDataFooter" class="result-value" style="font-size:16px;">—</span>
-                                    </div>
-                                    <button type="button" id="copyPrazoDataBtn" class="btn-copy">Copiar</button>
-                                </div>
-                            </article>
-
-                            <!-- 7. SOMA DE DIFERENÇA DE DATAS (↔) -->
-                            <article id="card-diferenca-datas" class="calc-card">
-                                <div class="card-head">
-                                    <div class="card-title-group">
-                                        <div class="symbol-box">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                                stroke-linecap="round" stroke-linejoin="round"
-                                                class="lucide lucide-calendar-minus preview-icon">
-                                                <path d="M16 18h6" />
-                                                <path d="M16 2v3" />
-                                                <path d="M21 14V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3" />
-                                                <path d="M3 9h18" />
-                                                <path d="M8 2v3" />
-                                            </svg>
-                                        </div>
-                                        <div>
-                                            <h3 class="card-title">Soma de diferença de datas</h3>
-                                            <p class="card-desc">Tempo entre datas.</p>
-                                        </div>
-                                    </div>
-                                    <button type="button" id="clearDifDatasBtn" class="btn-clear">Limpar</button>
-                                </div>
-
-                                <div class="card-body">
-                                    <div class="periods-header">
-                                        <span>Início</span>
-                                        <span>Fim</span>
-                                        <span style="text-align:right;">Período</span>
-                                        <span></span>
-                                    </div>
-
-                                    <div id="periodsContainer" class="inputs-stack"></div>
-
-                                    <button type="button" id="addPeriodBtn" class="btn-add-row">+ Adicionar
-                                        período</button>
-                                </div>
-
-                                <div class="card-footer">
-                                    <div class="result-block">
-                                        <span class="result-label">Prazo total</span>
-                                        <span id="resDifDatasTotal" class="result-value">0a0m0d</span>
-                                    </div>
-                                    <button type="button" class="btn-copy" data-copy="resDifDatasTotal">Copiar</button>
-                                </div>
-                            </article>
-
-                        </div>
-                    </section>
-
-                </div>
-
-                <!-- ====================================================================
-             ROTA 2: PLACEHOLDER MODULAR PARA FUTURAS FERRAMENTAS
-             ==================================================================== -->
-                <section id="route-placeholder" class="placeholder-view" aria-live="polite">
-                    <h2 id="placeholderTitle">Módulo em Desenvolvimento</h2>
-                    <p id="placeholderDesc">
-                        Esta ferramenta está preparada na arquitetura modular do sistema e compartilhará o mesmo motor
-                        matemático (PenalMathEngine) e variáveis de tema.
-                    </p>
-                    <div class="code-hint">
-                        // Arquitetura extensível:<br>
-                        // 1. Adicione a seção HTML &lt;div id="route-novo-modulo"&gt;<br>
-                        // 2. Registre a rota em ToolRouter.routes no JavaScript
-                    </div>
-                    <button type="button" id="returnToCalcBtn" class="btn-copy">Voltar para Calculadora de
-                        Prazos</button>
-                </section>
-
-            </main>
-        </div>
-    </div>
-
-    <!-- ========================================================================
-       DRAWER LATERAL DIREITO: APARÊNCIA & TEMAS PERSONALIZÁVEIS
-       ======================================================================== -->
-    <aside id="themeDrawer" class="theme-drawer" aria-label="Configuração de temas">
-        <div class="drawer-header">
-            <h2 class="drawer-title">Aparência &amp; Temas</h2>
-            <button type="button" id="closeThemeDrawerBtn" class="hamburger-btn" aria-label="Fechar painel">✕</button>
+      <div class="sidebar-body">
+        <div>
+          <div class="nav-group-label">Ferramentas</div>
+          <ul class="nav-list">
+            <li>
+              <button type="button" class="nav-item active" data-route="inicio">
+                <span class="nav-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                </span>
+                <span class="nav-label">Início</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-route="calculadora">
+                <span class="nav-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calculator"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+                </span>
+                <span class="nav-label">Calculadora de Prazos</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-route="remicao">
+                <span class="nav-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open-check"><path d="M12 21V7"/><path d="m16 12 2 2 4-4"/><path d="M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3"/></svg>
+                </span>
+                <span class="nav-label">Remição de Pena</span>
+                <span class="nav-badge">Em breve</span>
+              </button>
+            </li>
+          </ul>
         </div>
 
-        <div class="drawer-body">
-            <div>
-                <div class="preset-group-title">Temas Prontos</div>
-                <div class="theme-mode-bar" role="group" aria-label="Variante clara ou escura do tema">
-                    <button type="button" id="modeLightBtn" class="mode-toggle-btn active">☀ Claro</button>
-                    <button type="button" id="modeDarkBtn" class="mode-toggle-btn">☾ Escuro</button>
-                </div>
-                <div id="themePresetsContainer" class="preset-theme-list"></div>
-            </div>
+        <!-- Âncoras dinâmicas da view ativa (preenchidas pelo Router) -->
+        <div id="sidebarSubnavSlot"></div>
+      </div>
 
-            <div>
-                <div class="preset-group-title">Padrão de Ícones SVG no Fundo</div>
-                <div id="patternSelectorContainer" class="pattern-grid" style="margin-bottom:10px;"></div>
-
-                <div class="slider-control-box">
-                    <div class="slider-row">
-                        <div class="slider-label-row">
-                            <span>Opacidade dos ícones</span>
-                            <strong id="patternOpacityVal">5%</strong>
-                        </div>
-                        <input type="range" id="patternOpacitySlider" min="0" max="25" step="1" value="5" />
-                    </div>
-                    <div class="slider-row">
-                        <div class="slider-label-row">
-                            <span>Tamanho da repetição</span>
-                            <strong id="patternSizeVal">140px</strong>
-                        </div>
-                        <input type="range" id="patternSizeSlider" min="80" max="260" step="10" value="140" />
-                    </div>
-                    <div class="slider-row">
-                        <div class="slider-label-row">
-                            <span>Espaçamento</span>
-                            <strong id="patternSpacingVal">0px</strong>
-                        </div>
-                        <input type="range" id="patternSpacingSlider" min="0" max="240" step="10" value="0" />
-                    </div>
-                    <div class="slider-row">
-                        <div class="slider-label-row">
-                            <span>Inclinação</span>
-                            <strong id="patternRotationVal">0°</strong>
-                        </div>
-                        <input type="range" id="patternRotationSlider" min="-45" max="45" step="5" value="0" />
-                    </div>
-                </div>
-            </div>
-
-            <div>
-                <div class="preset-group-title">Personalizar Variáveis CSS</div>
-                <div id="colorVarsContainer" class="color-vars-list"></div>
-            </div>
-        </div>
-
-        <div class="drawer-footer">
-            <button type="button" id="resetThemeBtn" class="btn-secondary">Restaurar padrão</button>
-            <button type="button" id="exportThemeBtn" class="btn-copy">Exportar Tema</button>
-        </div>
+      <div class="sidebar-footer">
+        <button type="button" id="openThemeDrawerBtn" class="nav-item">
+          <span class="nav-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+          </span>
+          <span class="nav-label">Aparência &amp; Temas</span>
+        </button>
+      </div>
     </aside>
 
-    <!-- Toast de Feedback -->
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <!-- ÁREA PRINCIPAL ONDE AS VIEWS SÃO MONTADAS -->
+    <div class="main-wrapper">
+      <header class="mobile-topbar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" id="mobileMenuBtn" class="hamburger-btn" aria-label="Abrir menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu">
+              <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+            </svg>
+          </button>
+          <span style="font-weight:600; font-size:14px;">Suíte da Yas</span>
+        </div>
+        <button type="button" id="mobileThemeBtn" class="btn-clear" style="border-color:var(--border-subtle); display:inline-flex; align-items:center; gap:6px;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+          <span>Temas</span>
+        </button>
+      </header>
 
-    <!-- ========================================================================
-       JAVASCRIPT MODULAR (ES Modules)
-       ======================================================================== -->
-    <script type="module">
-        import { UIHelpers } from './core/ui-helpers.js';
-        import { ThemeManager } from './core/theme-manager.js';
-        import { SidebarController, ToolRouter } from './core/router.js';
-        import { YasCalendar } from './components/calendar.js';
-        import { YasWeather } from './components/weather.js';
-        import { initPenalCalculator } from './components/penal-calculator.js';
+      <!-- Container único onde cada View (Home, Calculadora, etc.) é renderizada -->
+      <main id="appViewSlot" class="content-container"></main>
+    </div>
+  </div>
 
-        const HomeDashboard = {
-            init() {
-                this.updateClockAndGreeting();
-                setInterval(() => this.updateClockAndGreeting(), 1000);
+  <!-- DRAWER DE TEMAS -->
+  <aside id="themeDrawer" class="theme-drawer" aria-label="Configuração de temas">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Aparência &amp; Temas</h2>
+      <button type="button" id="closeThemeDrawerBtn" class="hamburger-btn" aria-label="Fechar painel">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <div>
+        <div class="preset-group-title">Temas Prontos</div>
+        <div class="theme-mode-bar">
+          <button type="button" id="modeLightBtn" class="mode-toggle-btn active" style="display:inline-flex; align-items:center; justify-content:center; gap:6px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <span>Claro</span>
+          </button>
+          <button type="button" id="modeDarkBtn" class="mode-toggle-btn" style="display:inline-flex; align-items:center; justify-content:center; gap:6px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span>Escuro</span>
+          </button>
+        </div>
+        <div id="themePresetsContainer" class="preset-theme-list"></div>
+      </div>
+      <div>
+        <div class="preset-group-title">Padrão de Ícones SVG no Fundo</div>
+        <div id="patternSelectorContainer" class="pattern-grid" style="margin-bottom:10px;"></div>
+        <div class="slider-control-box">
+          <div class="slider-row">
+            <div class="slider-label-row"><span>Opacidade dos ícones</span><strong id="patternOpacityVal">5%</strong></div>
+            <input type="range" id="patternOpacitySlider" min="0" max="25" step="1" value="5" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-label-row"><span>Tamanho da repetição</span><strong id="patternSizeVal">140px</strong></div>
+            <input type="range" id="patternSizeSlider" min="80" max="260" step="10" value="140" />
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="preset-group-title">Personalizar Variáveis CSS</div>
+        <div id="colorVarsContainer" class="color-vars-list"></div>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button type="button" id="resetThemeBtn" class="btn-secondary" style="display:inline-flex; align-items:center; justify-content:center; gap:6px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>Restaurar</span>
+      </button>
+      <button type="button" id="exportThemeBtn" class="btn-copy" style="display:inline-flex; align-items:center; justify-content:center; gap:6px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        <span>Exportar Tema</span>
+      </button>
+    </div>
+  </aside>
 
-                new YasCalendar('#calendarWidgetSlot').mount();
-                new YasWeather('#weatherWidgetSlot').mount();
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-                document.getElementById('openFullCalcBtn').addEventListener('click', () => {
-                    ToolRouter.navigate('calculadora');
-                });
+  <script type="module">
+    import { ThemeManager } from './core/theme-manager.js';
+    import { SidebarController, ToolRouter } from './core/router.js';
+    import { UIHelpers } from './core/ui-helpers.js';
 
-                document.querySelectorAll('[data-jump-card]').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const cardId = btn.getAttribute('data-jump-card');
-                        ToolRouter.navigate('calculadora', cardId);
-                    });
-                });
-            },
-
-            updateClockAndGreeting() {
-                const now = new Date();
-                const hour = now.getHours();
-                let saudacao = 'Boa noite';
-                if (hour >= 5 && hour < 12) {
-                    saudacao = 'Bom dia';
-                } else if (hour >= 12 && hour < 18) {
-                    saudacao = 'Boa tarde';
-                }
-
-                document.getElementById('homeGreetingTitle').textContent = `${saudacao}, Yas`;
-
-                const hh = String(hour).padStart(2, '0');
-                const mm = String(now.getMinutes()).padStart(2, '0');
-                const ss = String(now.getSeconds()).padStart(2, '0');
-                document.getElementById('homeClockHM').textContent = `${hh}:${mm}`;
-                document.getElementById('homeClockSec').textContent = `:${ss}`;
-
-                const dd = String(now.getDate()).padStart(2, '0');
-                const mo = String(now.getMonth() + 1).padStart(2, '0');
-                const yyyy = now.getFullYear();
-                document.getElementById('homeClockDayShort').textContent = `${dd}/${mo}/${yyyy}`;
-
-                const fullDateStr = now.toLocaleDateString('pt-BR', {
-                    weekday: 'long',
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric'
-                });
-                document.getElementById('homeFullDate').textContent = fullDateStr;
-            }
-        };
-
-        document.addEventListener('DOMContentLoaded', () => {
-            ThemeManager.init({
-                onNotify: (msg) => UIHelpers.toast(msg),
-                onCopy: (txt, msg) => UIHelpers.copyText(txt, msg)
-            });
-            SidebarController.init();
-            ToolRouter.init();
-            HomeDashboard.init();
-            initPenalCalculator();
-        });
-    </script>
+    document.addEventListener('DOMContentLoaded', () => {
+      ThemeManager.init({
+        onNotify: (msg) => UIHelpers.toast(msg),
+        onCopy: (txt, label) => UIHelpers.copyText(txt, label)
+      });
+      SidebarController.init();
+      ToolRouter.init();
+    });
+  </script>
 </body>
-
 </html>

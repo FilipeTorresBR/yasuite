@@ -2,17 +2,17 @@
  * Gerenciador de Temas, Paletas (Claro/Escuro) e Padrões SVG de Fundo
  */
 export const PatternLibrary = {
-    none: {
-        id: 'none',
-        name: 'Sem padrão',
-        icon: '∅',
-        buildSvg: () => ''
-    },
-    juridico: {
-        id: 'juridico',
-        name: 'Jurídico (§ / Balança)',
-        icon: '§',
-        buildSvg: (c) => `
+  none: {
+    id: 'none',
+    name: 'Sem padrão',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ban"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>`,
+    buildSvg: () => ''
+  },
+  juridico: {
+    id: 'juridico',
+    name: 'Jurídico (§ / Balança)',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-scale"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>`,
+    buildSvg: (c) => `
       <svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220" fill="none" stroke="${c}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <!-- Balança da Justiça Detalhada -->
         <g transform="translate(24, 18)">
@@ -43,12 +43,12 @@ export const PatternLibrary = {
         <circle cx="102" cy="112" r="2" fill="${c}"/>
         <circle cx="195" cy="108" r="1.6" fill="${c}"/>
       </svg>`
-    },
-    barbie: {
-        id: 'barbie',
-        name: 'Barbie',
-        icon: '♛',
-        buildSvg: (c) => `
+  },
+  barbie: {
+    id: 'barbie',
+    name: 'Barbie',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-crown"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>`,
+    buildSvg: (c) => `
       <svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <!-- Silhueta Perfil Clássico Barbie com Rabo de Cavalo -->
         <g transform="translate(18, 12)">
@@ -79,12 +79,12 @@ export const PatternLibrary = {
         <path d="M196 92c1 5 2 7 7 8-5 1-6 3-7 8-1-5-2-7-7-8 5-1 6-3 7-8z" fill="${c}"/>
         <path d="M84 188c1 5 2 7 7 8-5 1-6 3-7 8-1-5-2-7-7-8 5-1 6-3 7-8z" fill="${c}"/>
       </svg>`
-    },
-    harrypotter: {
-        id: 'harrypotter',
-        name: 'Harry Potter',
-        icon: '⚡',
-        buildSvg: (c) => `
+  },
+  harrypotter: {
+    id: 'harrypotter',
+    name: 'Harry Potter',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>`,
+    buildSvg: (c) => `
       <svg xmlns="http://www.w3.org/2000/svg" width="230" height="230" viewBox="0 0 230 230" fill="none" stroke="${c}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <!-- Chapéu Seletor -->
         <g transform="translate(18, 14)">
@@ -187,12 +187,12 @@ export const PatternLibrary = {
         <circle cx="198" cy="96" r="2" fill="${c}"/>
         <circle cx="96" cy="196" r="1.8" fill="${c}"/>
       </svg>`
-    },
-    kuromi: {
-        id: 'kuromi',
-        name: 'Kuromi',
-        icon: '☠',
-        buildSvg: (c) => `
+  },
+  kuromi: {
+    id: 'kuromi',
+    name: 'Kuromi',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-skull"><path d="m12.5 17-.5-1-.5 1h1z"/><path d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="12" r="1"/></svg>`,
+    buildSvg: (c) => `
       <svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <!-- 1. Silhueta Cabeça Kuromi com Capuz e Caveirinha Detalhada (Superior Esquerdo) -->
         <g transform="translate(14, 12)">
@@ -252,12 +252,12 @@ export const PatternLibrary = {
         <circle cx="198" cy="100" r="2" fill="${c}" fill-opacity="0.3" stroke="none"/>
         <circle cx="14" cy="102" r="1.8" fill="${c}" fill-opacity="0.3" stroke="none"/>
       </svg>`
-    },
-    onepiece: {
-        id: 'onepiece',
-        name: 'One Piece',
-        icon: '⚓',
-        buildSvg: (c) => `
+  },
+  onepiece: {
+    id: 'onepiece',
+    name: 'One Piece',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-anchor"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>`,
+    buildSvg: (c) => `
       <svg xmlns="http://www.w3.org/2000/svg" width="230" height="230" viewBox="0 0 230 230" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <!-- Chapéu de Palha (Luffy - One Piece) -->
         <g transform="translate(16, 14)">
@@ -323,480 +323,520 @@ export const PatternLibrary = {
           <path d="M 22 52 C 21 57 29 59 36 54.5 C 43 59 51 57 50 52" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
         </g>
       </svg>`
-    }
+  }
 };
 
 export const ThemeManager = {
-    STORAGE_KEY: 'exec_penal_theme_v6',
+  STORAGE_KEY: 'exec_penal_theme_v6',
 
-    presets: [
-        {
-            id: 'papel-grafite',
-            name: 'Papel & Grafite',
-            pattern: 'none',
-            patternOpacity: 0.04,
-            patternSize: 140,
-            patternSpacing: 0,
-            patternRotation: 0,
-            defaultMode: 'light',
-            light: {
-                '--bg-app': '#f8f9fa',
-                '--bg-sidebar': '#f1f3f5',
-                '--bg-surface': '#ffffff',
-                '--bg-subtle': '#f4f5f7',
-                '--text-primary': '#111827',
-                '--text-secondary': '#4b5563',
-                '--text-muted': '#6b7280',
-                '--accent': '#1e293b',
-                '--accent-fg': '#ffffff',
-                '--border-subtle': '#e5e7eb',
-                '--border-strong': '#d1d5db',
-                '--input-bg': '#ffffff',
-                '--pattern-color': '#1e293b'
-            },
-            dark: {
-                '--bg-app': '#0f1115',
-                '--bg-sidebar': '#14171d',
-                '--bg-surface': '#181c23',
-                '--bg-subtle': '#1f242d',
-                '--text-primary': '#f3f4f6',
-                '--text-secondary': '#9ca3af',
-                '--text-muted': '#6b7280',
-                '--accent': '#e5e7eb',
-                '--accent-fg': '#111827',
-                '--border-subtle': '#272c37',
-                '--border-strong': '#373e4d',
-                '--input-bg': '#12151b',
-                '--pattern-color': '#9ca3af'
-            }
-        },
-        {
-            id: 'barbie',
-            name: 'Barbie',
-            pattern: 'barbie',
-            patternOpacity: 0.16,
-            patternSize: 150,
-            patternSpacing: 20,
-            patternRotation: -15,
-            defaultMode: 'light',
-            light: {
-                '--bg-app': '#fff0f7',
-                '--bg-sidebar': '#ffe0ef',
-                '--bg-surface': '#ffffff',
-                '--bg-subtle': '#fce7f3',
-                '--text-primary': '#500724',
-                '--text-secondary': '#831843',
-                '--text-muted': '#be185d',
-                '--accent': '#e0218a',
-                '--accent-fg': '#ffffff',
-                '--border-subtle': '#fbcfe8',
-                '--border-strong': '#f472b6',
-                '--input-bg': '#fff9fc',
-                '--pattern-color': '#e0218a'
-            },
-            dark: {
-                '--bg-app': '#170c13',
-                '--bg-sidebar': '#1f101a',
-                '--bg-surface': '#281522',
-                '--bg-subtle': '#331a2b',
-                '--text-primary': '#fdf2f8',
-                '--text-secondary': '#f9a8d4',
-                '--text-muted': '#f472b6',
-                '--accent': '#f43f9e',
-                '--accent-fg': '#ffffff',
-                '--border-subtle': '#4a213c',
-                '--border-strong': '#702c59',
-                '--input-bg': '#1b0e17',
-                '--pattern-color': '#f472b6'
-            }
-        },
-        {
-            id: 'harry-potter',
-            name: 'Harry Potter',
-            pattern: 'harrypotter',
-            patternOpacity: 0.16,
-            patternSize: 150,
-            patternSpacing: 20,
-            patternRotation: -15,
-            defaultMode: 'light',
-            light: {
-                '--bg-app': '#f6f0e2',
-                '--bg-sidebar': '#ebe1cc',
-                '--bg-surface': '#fcf9f2',
-                '--bg-subtle': '#f1e8d4',
-                '--text-primary': '#2a1612',
-                '--text-secondary': '#5c3a2e',
-                '--text-muted': '#7c5848',
-                '--accent': '#740001',
-                '--accent-fg': '#f5d061',
-                '--border-subtle': '#dfd2b8',
-                '--border-strong': '#c4ae84',
-                '--input-bg': '#ffffff',
-                '--pattern-color': '#740001'
-            },
-            dark: {
-                '--bg-app': '#140d0c',
-                '--bg-sidebar': '#1c1211',
-                '--bg-surface': '#241715',
-                '--bg-subtle': '#2f1e1b',
-                '--text-primary': '#f7efe2',
-                '--text-secondary': '#d6c1a9',
-                '--text-muted': '#a88f76',
-                '--accent': '#d3a625',
-                '--accent-fg': '#2a0808',
-                '--border-subtle': '#422824',
-                '--border-strong': '#663c35',
-                '--input-bg': '#180f0e',
-                '--pattern-color': '#d3a625'
-            }
-        },
-        {
-            id: 'one-piece',
-            name: 'One Piece',
-            pattern: 'onepiece',
-            patternOpacity: 0.16,
-            patternSize: 150,
-            patternSpacing: 20,
-            patternRotation: -15,
-            defaultMode: 'light',
-            light: {
-                '--bg-app': '#f0f6fc',
-                '--bg-sidebar': '#e1ecf7',
-                '--bg-surface': '#ffffff',
-                '--bg-subtle': '#e8f1fa',
-                '--text-primary': '#0f2942',
-                '--text-secondary': '#335475',
-                '--text-muted': '#577899',
-                '--accent': '#dc2626',
-                '--accent-fg': '#ffffff',
-                '--border-subtle': '#cde0f2',
-                '--border-strong': '#9ec2e6',
-                '--input-bg': '#ffffff',
-                '--pattern-color': '#1d4ed8'
-            },
-            dark: {
-                '--bg-app': '#0a131f',
-                '--bg-sidebar': '#0f1b2b',
-                '--bg-surface': '#142438',
-                '--bg-subtle': '#1b2f47',
-                '--text-primary': '#f0f7ff',
-                '--text-secondary': '#b6d0eb',
-                '--text-muted': '#7ca2c9',
-                '--accent': '#ef4444',
-                '--accent-fg': '#ffffff',
-                '--border-subtle': '#243e5c',
-                '--border-strong': '#345882',
-                '--input-bg': '#0c1624',
-                '--pattern-color': '#38bdf8'
-            }
-        },
-        {
-            id: 'kuromi',
-            name: 'Kuromi',
-            pattern: 'kuromi',
-            patternOpacity: 0.16,
-            patternSize: 150,
-            patternSpacing: 20,
-            patternRotation: -15,
-            defaultMode: 'dark',
-            dark: {
-                '--bg-app': '#13111a',
-                '--bg-sidebar': '#191624',
-                '--bg-surface': '#1f1b2e',
-                '--bg-subtle': '#28223b',
-                '--text-primary': '#faf5ff',
-                '--text-secondary': '#d8b4fe',
-                '--text-muted': '#a78bfa',
-                '--accent': '#ec4899',
-                '--accent-fg': '#ffffff',
-                '--border-subtle': '#362d52',
-                '--border-strong': '#584687',
-                '--input-bg': '#15121f',
-                '--pattern-color': '#c084fc'
-            }
-        }
-    ],
-
-    editableLabels: [
-        { key: '--accent', label: 'Cor de destaque' },
-        { key: '--accent-fg', label: 'Texto sobre destaque' },
-        { key: '--pattern-color', label: 'Cor dos ícones SVG' },
-        { key: '--bg-app', label: 'Fundo da página' },
-        { key: '--bg-sidebar', label: 'Fundo do menu lateral' },
-        { key: '--bg-surface', label: 'Fundo dos cartões' },
-        { key: '--bg-subtle', label: 'Fundo sutil / resultados' },
-        { key: '--input-bg', label: 'Fundo dos campos' },
-        { key: '--text-primary', label: 'Texto principal' },
-        { key: '--text-secondary', label: 'Texto secundário' },
-        { key: '--border-subtle', label: 'Bordas finas' },
-        { key: '--border-strong', label: 'Bordas dos campos' }
-    ],
-
-    currentThemeId: 'papel-grafite',
-    currentMode: 'light',
-    currentVars: {},
-    currentPattern: 'none',
-    currentOpacity: 0.05,
-    currentSize: 140,
-    currentSpacing: 0,
-    currentRotation: 0,
-    onNotify: null,
-    onCopy: null,
-
-    init({ onNotify, onCopy } = {}) {
-        this.onNotify = onNotify || (() => { });
-        this.onCopy = onCopy || (() => { });
-
-        this.ensureExtraSliders();
-
-        const saved = localStorage.getItem(this.STORAGE_KEY);
-        if (saved) {
-            try {
-                const parsed = JSON.parse(saved);
-                this.currentThemeId = parsed.themeId || 'papel-grafite';
-                this.currentMode = parsed.mode || 'light';
-                this.currentPattern = parsed.pattern || 'none';
-                this.currentOpacity = parsed.patternOpacity ?? 0.05;
-                this.currentSize = parsed.patternSize ?? 140;
-                this.currentSpacing = parsed.patternSpacing ?? 0;
-                this.currentRotation = parsed.patternRotation ?? 0;
-                this.apply(parsed.vars || this.presets[0].light, false);
-            } catch {
-                this.applyPreset(this.presets[0], false);
-            }
-        } else {
-            this.applyPreset(this.presets[0], false);
-        }
-
-        this.renderPresets();
-        this.renderPatternButtons();
-        this.renderColorInputs();
-        this.syncControlsUI();
-        this.bindEvents();
+  presets: [
+    {
+      id: 'papel-grafite',
+      name: 'Papel & Grafite',
+      brandImage: null,
+      brandMark: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l7 9 7-9"/><path d="M12 13v7"/><circle cx="17.5" cy="17.5" r="1.5" fill="currentColor" stroke="none"/></svg>`,
+      brandSub: 'Suíte de Cálculos',
+      pattern: 'none',
+      patternOpacity: 0.04,
+      patternSize: 140,
+      patternSpacing: 0,
+      patternRotation: 0,
+      defaultMode: 'light',
+      light: {
+        '--bg-app': '#f8f9fa',
+        '--bg-sidebar': '#f1f3f5',
+        '--bg-surface': '#ffffff',
+        '--bg-subtle': '#f4f5f7',
+        '--text-primary': '#111827',
+        '--text-secondary': '#4b5563',
+        '--text-muted': '#6b7280',
+        '--accent': '#1e293b',
+        '--accent-fg': '#ffffff',
+        '--border-subtle': '#e5e7eb',
+        '--border-strong': '#d1d5db',
+        '--input-bg': '#ffffff',
+        '--pattern-color': '#1e293b'
+      },
+      dark: {
+        '--bg-app': '#0f1115',
+        '--bg-sidebar': '#14171d',
+        '--bg-surface': '#181c23',
+        '--bg-subtle': '#1f242d',
+        '--text-primary': '#f3f4f6',
+        '--text-secondary': '#9ca3af',
+        '--text-muted': '#6b7280',
+        '--accent': '#e5e7eb',
+        '--accent-fg': '#111827',
+        '--border-subtle': '#272c37',
+        '--border-strong': '#373e4d',
+        '--input-bg': '#12151b',
+        '--pattern-color': '#9ca3af'
+      }
     },
+    {
+      id: 'barbie',
+      name: 'Barbie',
+      brandImage: './images/yasuite-barbie.png',
+      brandScale: 1.18,
+      brandMark: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>`,
+      brandSub: 'Dreamhouse Suite',
+      pattern: 'barbie',
+      patternOpacity: 0.16,
+      patternSize: 150,
+      patternSpacing: 20,
+      patternRotation: -15,
+      defaultMode: 'light',
+      light: {
+        '--bg-app': '#fff0f7',
+        '--bg-sidebar': '#ffe0ef',
+        '--bg-surface': '#ffffff',
+        '--bg-subtle': '#fce7f3',
+        '--text-primary': '#500724',
+        '--text-secondary': '#831843',
+        '--text-muted': '#be185d',
+        '--accent': '#e0218a',
+        '--accent-fg': '#ffffff',
+        '--border-subtle': '#fbcfe8',
+        '--border-strong': '#f472b6',
+        '--input-bg': '#fff9fc',
+        '--pattern-color': '#e0218a'
+      },
+      dark: {
+        '--bg-app': '#170c13',
+        '--bg-sidebar': '#1f101a',
+        '--bg-surface': '#281522',
+        '--bg-subtle': '#331a2b',
+        '--text-primary': '#fdf2f8',
+        '--text-secondary': '#f9a8d4',
+        '--text-muted': '#f472b6',
+        '--accent': '#f43f9e',
+        '--accent-fg': '#ffffff',
+        '--border-subtle': '#4a213c',
+        '--border-strong': '#702c59',
+        '--input-bg': '#1b0e17',
+        '--pattern-color': '#f472b6'
+      }
+    },
+    {
+      id: 'harry-potter',
+      name: 'Harry Potter',
+      brandImage: './images/yasuite-hp.png',
+      brandScale: 1.08,
+      brandMark: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>`,
+      brandSub: 'Hogwarts Edition',
+      pattern: 'harrypotter',
+      patternOpacity: 0.16,
+      patternSize: 150,
+      patternSpacing: 20,
+      patternRotation: -15,
+      defaultMode: 'light',
+      light: {
+        '--bg-app': '#f6f0e2',
+        '--bg-sidebar': '#ebe1cc',
+        '--bg-surface': '#fcf9f2',
+        '--bg-subtle': '#f1e8d4',
+        '--text-primary': '#2a1612',
+        '--text-secondary': '#5c3a2e',
+        '--text-muted': '#7c5848',
+        '--accent': '#740001',
+        '--accent-fg': '#f5d061',
+        '--border-subtle': '#dfd2b8',
+        '--border-strong': '#c4ae84',
+        '--input-bg': '#ffffff',
+        '--pattern-color': '#740001'
+      },
+      dark: {
+        '--bg-app': '#140d0c',
+        '--bg-sidebar': '#1c1211',
+        '--bg-surface': '#241715',
+        '--bg-subtle': '#2f1e1b',
+        '--text-primary': '#f7efe2',
+        '--text-secondary': '#d6c1a9',
+        '--text-muted': '#a88f76',
+        '--accent': '#d3a625',
+        '--accent-fg': '#2a0808',
+        '--border-subtle': '#422824',
+        '--border-strong': '#663c35',
+        '--input-bg': '#180f0e',
+        '--pattern-color': '#d3a625'
+      }
+    },
+    {
+      id: 'one-piece',
+      name: 'One Piece',
+      brandImage: './images/yasuite-op.png',
+      brandScale: 1.0,
+      brandMark: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>`,
+      brandSub: 'Grand Line Suite',
+      pattern: 'onepiece',
+      patternOpacity: 0.16,
+      patternSize: 150,
+      patternSpacing: 20,
+      patternRotation: -15,
+      defaultMode: 'light',
+      light: {
+        '--bg-app': '#f0f6fc',
+        '--bg-sidebar': '#e1ecf7',
+        '--bg-surface': '#ffffff',
+        '--bg-subtle': '#e8f1fa',
+        '--text-primary': '#0f2942',
+        '--text-secondary': '#335475',
+        '--text-muted': '#577899',
+        '--accent': '#dc2626',
+        '--accent-fg': '#ffffff',
+        '--border-subtle': '#cde0f2',
+        '--border-strong': '#9ec2e6',
+        '--input-bg': '#ffffff',
+        '--pattern-color': '#1d4ed8'
+      },
+      dark: {
+        '--bg-app': '#0a131f',
+        '--bg-sidebar': '#0f1b2b',
+        '--bg-surface': '#142438',
+        '--bg-subtle': '#1b2f47',
+        '--text-primary': '#f0f7ff',
+        '--text-secondary': '#b6d0eb',
+        '--text-muted': '#7ca2c9',
+        '--accent': '#ef4444',
+        '--accent-fg': '#ffffff',
+        '--border-subtle': '#243e5c',
+        '--border-strong': '#345882',
+        '--input-bg': '#0c1624',
+        '--pattern-color': '#38bdf8'
+      }
+    },
+    {
+      id: 'kuromi',
+      name: 'Kuromi',
+      brandImage: './images/yasuite-kuromi.png',
+      brandScale: 1.0,
+      brandMark: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.5 17-.5-1-.5 1h1z"/><path d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="12" r="1"/></svg>`,
+      brandSub: 'Gothic Punk Suite',
+      pattern: 'kuromi',
+      patternOpacity: 0.16,
+      patternSize: 150,
+      patternSpacing: 20,
+      patternRotation: -15,
+      defaultMode: 'dark',
+      dark: {
+        '--bg-app': '#13111a',
+        '--bg-sidebar': '#191624',
+        '--bg-surface': '#1f1b2e',
+        '--bg-subtle': '#28223b',
+        '--text-primary': '#faf5ff',
+        '--text-secondary': '#d8b4fe',
+        '--text-muted': '#a78bfa',
+        '--accent': '#ec4899',
+        '--accent-fg': '#ffffff',
+        '--border-subtle': '#362d52',
+        '--border-strong': '#584687',
+        '--input-bg': '#15121f',
+        '--pattern-color': '#c084fc'
+      }
+    }
+  ],
 
-    ensureExtraSliders() {
-        const box = document.querySelector('.slider-control-box');
-        if (!box) return;
+  editableLabels: [
+    { key: '--accent', label: 'Cor de destaque' },
+    { key: '--accent-fg', label: 'Texto sobre destaque' },
+    { key: '--pattern-color', label: 'Cor dos ícones SVG' },
+    { key: '--bg-app', label: 'Fundo da página' },
+    { key: '--bg-sidebar', label: 'Fundo do menu lateral' },
+    { key: '--bg-surface', label: 'Fundo dos cartões' },
+    { key: '--bg-subtle', label: 'Fundo sutil / resultados' },
+    { key: '--input-bg', label: 'Fundo dos campos' },
+    { key: '--text-primary', label: 'Texto principal' },
+    { key: '--text-secondary', label: 'Texto secundário' },
+    { key: '--border-subtle', label: 'Bordas finas' },
+    { key: '--border-strong', label: 'Bordas dos campos' }
+  ],
 
-        if (!document.getElementById('patternSpacingSlider')) {
-            const spRow = document.createElement('div');
-            spRow.className = 'slider-row';
-            spRow.innerHTML = `
+  currentThemeId: 'papel-grafite',
+  currentMode: 'light',
+  currentVars: {},
+  currentPattern: 'none',
+  currentOpacity: 0.05,
+  currentSize: 140,
+  currentSpacing: 0,
+  currentRotation: 0,
+  onNotify: null,
+  onCopy: null,
+
+  init({ onNotify, onCopy } = {}) {
+    this.onNotify = onNotify || (() => {});
+    this.onCopy = onCopy || (() => {});
+
+    this.ensureExtraSliders();
+
+    const saved = localStorage.getItem(this.STORAGE_KEY);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        this.currentThemeId = parsed.themeId || 'papel-grafite';
+        this.currentMode = parsed.mode || 'light';
+        this.currentPattern = parsed.pattern || 'none';
+        this.currentOpacity = parsed.patternOpacity ?? 0.05;
+        this.currentSize = parsed.patternSize ?? 140;
+        this.currentSpacing = parsed.patternSpacing ?? 0;
+        this.currentRotation = parsed.patternRotation ?? 0;
+        this.apply(parsed.vars || this.presets[0].light, false);
+      } catch {
+        this.applyPreset(this.presets[0], false);
+      }
+    } else {
+      this.applyPreset(this.presets[0], false);
+    }
+
+    this.renderPresets();
+    this.renderPatternButtons();
+    this.renderColorInputs();
+    this.syncControlsUI();
+    this.bindEvents();
+  },
+
+  ensureExtraSliders() {
+    const box = document.querySelector('.slider-control-box');
+    if (!box) return;
+
+    if (!document.getElementById('patternSpacingSlider')) {
+      const spRow = document.createElement('div');
+      spRow.className = 'slider-row';
+      spRow.innerHTML = `
         <div class="slider-label-row">
           <span>Espaçamento</span>
           <strong id="patternSpacingVal">0px</strong>
         </div>
         <input type="range" id="patternSpacingSlider" min="0" max="240" step="10" value="0" />
       `;
-            box.appendChild(spRow);
-        }
+      box.appendChild(spRow);
+    }
 
-        if (!document.getElementById('patternRotationSlider')) {
-            const rotRow = document.createElement('div');
-            rotRow.className = 'slider-row';
-            rotRow.innerHTML = `
+    if (!document.getElementById('patternRotationSlider')) {
+      const rotRow = document.createElement('div');
+      rotRow.className = 'slider-row';
+      rotRow.innerHTML = `
         <div class="slider-label-row">
           <span>Inclinação</span>
           <strong id="patternRotationVal">0°</strong>
         </div>
         <input type="range" id="patternRotationSlider" min="-45" max="45" step="5" value="0" />
       `;
-            box.appendChild(rotRow);
+      box.appendChild(rotRow);
+    }
+  },
+
+  applyPreset(preset, save = true, forcedMode = null) {
+    this.currentThemeId = preset.id;
+    let targetMode = forcedMode || this.currentMode || preset.defaultMode;
+    if (targetMode === 'light' && !preset.light) targetMode = 'dark';
+    if (targetMode === 'dark' && !preset.dark) targetMode = 'light';
+
+    this.currentMode = targetMode;
+    this.currentPattern = preset.pattern || 'none';
+    this.currentOpacity = preset.patternOpacity ?? 0.08;
+    this.currentSize = preset.patternSize ?? 140;
+    this.currentSpacing = preset.patternSpacing ?? 0;
+    this.currentRotation = preset.patternRotation ?? 0;
+
+    const palette = preset[targetMode] || preset.dark || preset.light;
+    this.apply(palette, save);
+    this.syncControlsUI();
+  },
+
+  switchMode(newMode) {
+    const preset = this.presets.find(p => p.id === this.currentThemeId) || this.presets[0];
+    if (!preset[newMode]) return;
+    this.currentMode = newMode;
+    this.apply(preset[newMode], true);
+    this.syncControlsUI();
+    this.onNotify(`Modo ${newMode === 'dark' ? 'Escuro' : 'Claro'} ativado.`);
+  },
+
+  apply(varsObj, save = true) {
+    this.currentVars = { ...this.currentVars, ...varsObj };
+    const root = document.documentElement;
+    Object.entries(this.currentVars).forEach(([k, v]) => {
+      root.style.setProperty(k, v);
+    });
+
+    if (this.currentVars['--accent']) {
+      root.style.setProperty('--accent-hover', this.currentVars['--accent']);
+      root.style.setProperty('--accent-soft', this.hexToRgba(this.currentVars['--accent'], 0.12));
+    }
+
+    this.updateWallpaper();
+
+    document.querySelectorAll('[data-theme-var]').forEach(inp => {
+      const key = inp.getAttribute('data-theme-var');
+      if (this.currentVars[key]) {
+        inp.value = this.currentVars[key];
+        const hexSpan = inp.parentElement.querySelector('.color-var-hex');
+        if (hexSpan) hexSpan.textContent = this.currentVars[key];
+      }
+    });
+
+    if (save) {
+      this.persist();
+    }
+  },
+
+  updateWallpaper() {
+    const layer = document.getElementById('wallpaperLayer');
+    const root = document.documentElement;
+    root.style.setProperty('--pattern-opacity', this.currentOpacity);
+
+    const pat = PatternLibrary[this.currentPattern];
+    if (!pat || pat.id === 'none' || this.currentOpacity <= 0) {
+      layer.style.backgroundImage = 'none';
+      return;
+    }
+
+    const strokeColor = this.currentVars['--pattern-color'] || this.currentVars['--accent'] || '#1e293b';
+    const rawSvg = pat.buildSvg(strokeColor).trim();
+
+    const openTagMatch = rawSvg.match(/^<svg([^>]*)>/i);
+    const openAttrs = openTagMatch ? openTagMatch[1] : '';
+    const vbMatch = openAttrs.match(/viewBox\s*=\s*"0\s+0\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)"/i);
+    const baseW = vbMatch ? parseFloat(vbMatch[1]) : 220;
+    const baseH = vbMatch ? parseFloat(vbMatch[2]) : 220;
+
+    const inheritedAttrs = openAttrs
+      .replace(/(?:^|\s+)(?:xmlns|width|height|viewBox)\s*=\s*"[^"]*"/gi, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    const innerContent = rawSvg
+      .replace(/^<svg[^>]*>/i, '')
+      .replace(/<\/svg>\s*$/i, '');
+
+    const spacing = Number(this.currentSpacing) || 0;
+    const rotation = Number(this.currentRotation) || 0;
+    const tileW = baseW + spacing;
+    const tileH = baseH + spacing;
+    const offsetX = spacing / 2;
+    const offsetY = spacing / 2;
+    const centerX = tileW / 2;
+    const centerY = tileH / 2;
+
+    const composedSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${tileW}" height="${tileH}" viewBox="0 0 ${tileW} ${tileH}" ${inheritedAttrs}><g transform="rotate(${rotation} ${centerX} ${centerY}) translate(${offsetX} ${offsetY})">${innerContent}</g></svg>`;
+
+    const scaleFactor = (Number(this.currentSize) || 140) / baseW;
+    const renderedTileSize = Math.round(tileW * scaleFactor);
+    root.style.setProperty('--pattern-size', `${renderedTileSize}px`);
+    layer.style.backgroundSize = `${renderedTileSize}px ${renderedTileSize}px`;
+
+    const encoded = encodeURIComponent(composedSvg)
+      .replace(/'/g, '%27')
+      .replace(/"/g, '%22');
+    layer.style.backgroundImage = `url("data:image/svg+xml,${encoded}")`;
+  },
+
+  syncControlsUI() {
+    const activePreset = this.presets.find(p => p.id === this.currentThemeId);
+    const lightBtn = document.getElementById('modeLightBtn');
+    const darkBtn = document.getElementById('modeDarkBtn');
+
+    // Atualiza a brand: exibe a imagem temática se houver, ou o texto estilizado Yasuite
+    if (activePreset) {
+      const brandContainer = document.querySelector('.brand');
+      if (brandContainer) {
+        if (activePreset.brandImage) {
+          const scale = activePreset.brandScale || 1;
+          brandContainer.innerHTML = `
+            <img src="${activePreset.brandImage}" alt="Yasuite — ${activePreset.name}" class="brand-logo-img" style="--brand-scale: ${scale};" />
+          `;
+        } else {
+          brandContainer.innerHTML = `
+            <div id="brandMark" class="brand-mark">${activePreset.brandMark || ''}</div>
+            <div class="brand-text">
+              <span class="brand-title"><span class="brand-yas">Yas</span><span class="brand-suite">uite</span></span>
+              <span id="brandSub" class="brand-sub">${activePreset.brandSub || 'Suíte de Cálculos'}</span>
+            </div>
+          `;
         }
-    },
+      }
+    }
 
-    applyPreset(preset, save = true, forcedMode = null) {
-        this.currentThemeId = preset.id;
-        let targetMode = forcedMode || this.currentMode || preset.defaultMode;
-        if (targetMode === 'light' && !preset.light) targetMode = 'dark';
-        if (targetMode === 'dark' && !preset.dark) targetMode = 'light';
+    if (lightBtn && darkBtn && activePreset) {
+      lightBtn.disabled = !activePreset.light;
+      darkBtn.disabled = !activePreset.dark;
+      lightBtn.classList.toggle('active', this.currentMode === 'light');
+      darkBtn.classList.toggle('active', this.currentMode === 'dark');
+    }
 
-        this.currentMode = targetMode;
-        this.currentPattern = preset.pattern || 'none';
-        this.currentOpacity = preset.patternOpacity ?? 0.08;
-        this.currentSize = preset.patternSize ?? 140;
-        this.currentSpacing = preset.patternSpacing ?? 0;
-        this.currentRotation = preset.patternRotation ?? 0;
+    document.querySelectorAll('.theme-preset-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.presetId === this.currentThemeId);
+    });
 
-        const palette = preset[targetMode] || preset.dark || preset.light;
-        this.apply(palette, save);
-        this.syncControlsUI();
-    },
+    document.querySelectorAll('.pattern-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.pattern === this.currentPattern);
+    });
 
-    switchMode(newMode) {
-        const preset = this.presets.find(p => p.id === this.currentThemeId) || this.presets[0];
-        if (!preset[newMode]) return;
-        this.currentMode = newMode;
-        this.apply(preset[newMode], true);
-        this.syncControlsUI();
-        this.onNotify(`Modo ${newMode === 'dark' ? 'Escuro' : 'Claro'} ativado.`);
-    },
+    const opSlider = document.getElementById('patternOpacitySlider');
+    const opVal = document.getElementById('patternOpacityVal');
+    if (opSlider && opVal) {
+      const pct = Math.round(this.currentOpacity * 100);
+      opSlider.value = pct;
+      opVal.textContent = `${pct}%`;
+    }
 
-    apply(varsObj, save = true) {
-        this.currentVars = { ...this.currentVars, ...varsObj };
-        const root = document.documentElement;
-        Object.entries(this.currentVars).forEach(([k, v]) => {
-            root.style.setProperty(k, v);
-        });
+    const szSlider = document.getElementById('patternSizeSlider');
+    const szVal = document.getElementById('patternSizeVal');
+    if (szSlider && szVal) {
+      szSlider.value = this.currentSize;
+      szVal.textContent = `${this.currentSize}px`;
+    }
 
-        if (this.currentVars['--accent']) {
-            root.style.setProperty('--accent-hover', this.currentVars['--accent']);
-            root.style.setProperty('--accent-soft', this.hexToRgba(this.currentVars['--accent'], 0.12));
-        }
+    const spSlider = document.getElementById('patternSpacingSlider');
+    const spVal = document.getElementById('patternSpacingVal');
+    if (spSlider && spVal) {
+      spSlider.value = this.currentSpacing;
+      spVal.textContent = `${this.currentSpacing}px`;
+    }
 
-        this.updateWallpaper();
+    const rotSlider = document.getElementById('patternRotationSlider');
+    const rotVal = document.getElementById('patternRotationVal');
+    if (rotSlider && rotVal) {
+      rotSlider.value = this.currentRotation;
+      rotVal.textContent = `${this.currentRotation}°`;
+    }
+  },
 
-        document.querySelectorAll('[data-theme-var]').forEach(inp => {
-            const key = inp.getAttribute('data-theme-var');
-            if (this.currentVars[key]) {
-                inp.value = this.currentVars[key];
-                const hexSpan = inp.parentElement.querySelector('.color-var-hex');
-                if (hexSpan) hexSpan.textContent = this.currentVars[key];
-            }
-        });
+  persist() {
+    localStorage.setItem(this.STORAGE_KEY, JSON.stringify({
+      themeId: this.currentThemeId,
+      mode: this.currentMode,
+      pattern: this.currentPattern,
+      patternOpacity: this.currentOpacity,
+      patternSize: this.currentSize,
+      patternSpacing: this.currentSpacing,
+      patternRotation: this.currentRotation,
+      vars: this.currentVars
+    }));
+  },
 
-        if (save) {
-            this.persist();
-        }
-    },
+  hexToRgba(hex, alpha) {
+    const clean = hex.replace('#', '');
+    if (clean.length !== 6) return `rgba(30, 41, 59, ${alpha})`;
+    const r = parseInt(clean.slice(0, 2), 16);
+    const g = parseInt(clean.slice(2, 4), 16);
+    const b = parseInt(clean.slice(4, 6), 16);
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  },
 
-    updateWallpaper() {
-        const layer = document.getElementById('wallpaperLayer');
-        const root = document.documentElement;
-        root.style.setProperty('--pattern-opacity', this.currentOpacity);
-
-        const pat = PatternLibrary[this.currentPattern];
-        if (!pat || pat.id === 'none' || this.currentOpacity <= 0) {
-            layer.style.backgroundImage = 'none';
-            return;
-        }
-
-        const strokeColor = this.currentVars['--pattern-color'] || this.currentVars['--accent'] || '#1e293b';
-        const rawSvg = pat.buildSvg(strokeColor).trim();
-
-        const openTagMatch = rawSvg.match(/^<svg([^>]*)>/i);
-        const openAttrs = openTagMatch ? openTagMatch[1] : '';
-        const vbMatch = openAttrs.match(/viewBox\s*=\s*"0\s+0\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)"/i);
-        const baseW = vbMatch ? parseFloat(vbMatch[1]) : 220;
-        const baseH = vbMatch ? parseFloat(vbMatch[2]) : 220;
-
-        const inheritedAttrs = openAttrs
-            .replace(/(?:^|\s+)(?:xmlns|width|height|viewBox)\s*=\s*"[^"]*"/gi, ' ')
-            .replace(/\s+/g, ' ')
-            .trim();
-
-        const innerContent = rawSvg
-            .replace(/^<svg[^>]*>/i, '')
-            .replace(/<\/svg>\s*$/i, '');
-
-        const spacing = Number(this.currentSpacing) || 0;
-        const rotation = Number(this.currentRotation) || 0;
-        const tileW = baseW + spacing;
-        const tileH = baseH + spacing;
-        const offsetX = spacing / 2;
-        const offsetY = spacing / 2;
-        const centerX = tileW / 2;
-        const centerY = tileH / 2;
-
-        const composedSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${tileW}" height="${tileH}" viewBox="0 0 ${tileW} ${tileH}" ${inheritedAttrs}><g transform="rotate(${rotation} ${centerX} ${centerY}) translate(${offsetX} ${offsetY})">${innerContent}</g></svg>`;
-
-        const scaleFactor = (Number(this.currentSize) || 140) / baseW;
-        const renderedTileSize = Math.round(tileW * scaleFactor);
-        root.style.setProperty('--pattern-size', `${renderedTileSize}px`);
-        layer.style.backgroundSize = `${renderedTileSize}px ${renderedTileSize}px`;
-
-        const encoded = encodeURIComponent(composedSvg)
-            .replace(/'/g, '%27')
-            .replace(/"/g, '%22');
-        layer.style.backgroundImage = `url("data:image/svg+xml,${encoded}")`;
-    },
-
-    syncControlsUI() {
-        const activePreset = this.presets.find(p => p.id === this.currentThemeId);
-        const lightBtn = document.getElementById('modeLightBtn');
-        const darkBtn = document.getElementById('modeDarkBtn');
-
-        if (lightBtn && darkBtn && activePreset) {
-            lightBtn.disabled = !activePreset.light;
-            darkBtn.disabled = !activePreset.dark;
-            lightBtn.classList.toggle('active', this.currentMode === 'light');
-            darkBtn.classList.toggle('active', this.currentMode === 'dark');
-        }
-
-        document.querySelectorAll('.theme-preset-btn').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.presetId === this.currentThemeId);
-        });
-
-        document.querySelectorAll('.pattern-btn').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.pattern === this.currentPattern);
-        });
-
-        const opSlider = document.getElementById('patternOpacitySlider');
-        const opVal = document.getElementById('patternOpacityVal');
-        if (opSlider && opVal) {
-            const pct = Math.round(this.currentOpacity * 100);
-            opSlider.value = pct;
-            opVal.textContent = `${pct}%`;
-        }
-
-        const szSlider = document.getElementById('patternSizeSlider');
-        const szVal = document.getElementById('patternSizeVal');
-        if (szSlider && szVal) {
-            szSlider.value = this.currentSize;
-            szVal.textContent = `${this.currentSize}px`;
-        }
-
-        const spSlider = document.getElementById('patternSpacingSlider');
-        const spVal = document.getElementById('patternSpacingVal');
-        if (spSlider && spVal) {
-            spSlider.value = this.currentSpacing;
-            spVal.textContent = `${this.currentSpacing}px`;
-        }
-
-        const rotSlider = document.getElementById('patternRotationSlider');
-        const rotVal = document.getElementById('patternRotationVal');
-        if (rotSlider && rotVal) {
-            rotSlider.value = this.currentRotation;
-            rotVal.textContent = `${this.currentRotation}°`;
-        }
-    },
-
-    persist() {
-        localStorage.setItem(this.STORAGE_KEY, JSON.stringify({
-            themeId: this.currentThemeId,
-            mode: this.currentMode,
-            pattern: this.currentPattern,
-            patternOpacity: this.currentOpacity,
-            patternSize: this.currentSize,
-            patternSpacing: this.currentSpacing,
-            patternRotation: this.currentRotation,
-            vars: this.currentVars
-        }));
-    },
-
-    hexToRgba(hex, alpha) {
-        const clean = hex.replace('#', '');
-        if (clean.length !== 6) return `rgba(30, 41, 59, ${alpha})`;
-        const r = parseInt(clean.slice(0, 2), 16);
-        const g = parseInt(clean.slice(2, 4), 16);
-        const b = parseInt(clean.slice(4, 6), 16);
-        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-    },
-
-    renderPresets() {
-        const container = document.getElementById('themePresetsContainer');
-        container.innerHTML = '';
-        this.presets.forEach(preset => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'theme-preset-btn';
-            btn.dataset.presetId = preset.id;
-            const previewPalette = preset.light || preset.dark;
-            const darkBadge = (preset.light && preset.dark)
-                ? `<span class="swatch-dot" title="Versão escura disponível" style="background:${preset.dark['--bg-app']}"></span>`
-                : '';
-            btn.innerHTML = `
+  renderPresets() {
+    const container = document.getElementById('themePresetsContainer');
+    container.innerHTML = '';
+    this.presets.forEach(preset => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'theme-preset-btn';
+      btn.dataset.presetId = preset.id;
+      const previewPalette = preset.light || preset.dark;
+      const darkBadge = (preset.light && preset.dark)
+        ? `<span class="swatch-dot" title="Versão escura disponível" style="background:${preset.dark['--bg-app']}"></span>`
+        : '';
+      btn.innerHTML = `
         <span>${preset.name}</span>
         <span class="swatch-row">
           <span class="swatch-dot" style="background:${previewPalette['--bg-app']}"></span>
@@ -804,142 +844,142 @@ export const ThemeManager = {
           ${darkBadge}
         </span>
       `;
-            btn.addEventListener('click', () => {
-                this.applyPreset(preset, true);
-                this.onNotify(`Tema "${preset.name}" aplicado.`);
-            });
-            container.appendChild(btn);
-        });
+      btn.addEventListener('click', () => {
+        this.applyPreset(preset, true);
+        this.onNotify(`Tema "${preset.name}" aplicado.`);
+      });
+      container.appendChild(btn);
+    });
+    this.syncControlsUI();
+  },
+
+  renderPatternButtons() {
+    const container = document.getElementById('patternSelectorContainer');
+    Object.values(PatternLibrary).forEach(pat => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pattern-btn';
+      btn.dataset.pattern = pat.id;
+      btn.innerHTML = `<span style="display:inline-flex; align-items:center; justify-content:center; width:18px; flex-shrink:0;">${pat.icon}</span><span>${pat.name}</span>`;
+      btn.addEventListener('click', () => {
+        this.currentPattern = pat.id;
+        if (pat.id !== 'none' && this.currentOpacity === 0) {
+          this.currentOpacity = 0.09;
+        }
+        this.updateWallpaper();
         this.syncControlsUI();
-    },
+        this.persist();
+      });
+      container.appendChild(btn);
+    });
+  },
 
-    renderPatternButtons() {
-        const container = document.getElementById('patternSelectorContainer');
-        Object.values(PatternLibrary).forEach(pat => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'pattern-btn';
-            btn.dataset.pattern = pat.id;
-            btn.innerHTML = `<span style="font-size:15px; width:18px; text-align:center;">${pat.icon}</span><span>${pat.name}</span>`;
-            btn.addEventListener('click', () => {
-                this.currentPattern = pat.id;
-                if (pat.id !== 'none' && this.currentOpacity === 0) {
-                    this.currentOpacity = 0.09;
-                }
-                this.updateWallpaper();
-                this.syncControlsUI();
-                this.persist();
-            });
-            container.appendChild(btn);
-        });
-    },
-
-    renderColorInputs() {
-        const container = document.getElementById('colorVarsContainer');
-        this.editableLabels.forEach(item => {
-            const row = document.createElement('label');
-            row.className = 'color-var-item';
-            const val = this.currentVars[item.key] || '#000000';
-            row.innerHTML = `
+  renderColorInputs() {
+    const container = document.getElementById('colorVarsContainer');
+    this.editableLabels.forEach(item => {
+      const row = document.createElement('label');
+      row.className = 'color-var-item';
+      const val = this.currentVars[item.key] || '#000000';
+      row.innerHTML = `
         <span>${item.label}</span>
         <span class="color-var-controls">
           <span class="color-var-hex">${val}</span>
           <input type="color" data-theme-var="${item.key}" value="${val}" />
         </span>
       `;
-            const input = row.querySelector('input');
-            input.addEventListener('input', (e) => {
-                this.apply({ [item.key]: e.target.value }, true);
-            });
-            container.appendChild(row);
-        });
-    },
+      const input = row.querySelector('input');
+      input.addEventListener('input', (e) => {
+        this.apply({ [item.key]: e.target.value }, true);
+      });
+      container.appendChild(row);
+    });
+  },
 
-    bindEvents() {
-        const drawer = document.getElementById('themeDrawer');
-        const backdrop = document.getElementById('globalBackdrop');
+  bindEvents() {
+    const drawer = document.getElementById('themeDrawer');
+    const backdrop = document.getElementById('globalBackdrop');
 
-        const openDrawer = () => {
-            drawer.classList.add('open');
-            backdrop.classList.add('visible');
-            document.body.classList.remove('mobile-menu-open');
-        };
+    const openDrawer = () => {
+      drawer.classList.add('open');
+      backdrop.classList.add('visible');
+      document.body.classList.remove('mobile-menu-open');
+    };
 
-        const closeDrawer = () => {
-            drawer.classList.remove('open');
-            if (!document.body.classList.contains('mobile-menu-open')) {
-                backdrop.classList.remove('visible');
-            }
-        };
+    const closeDrawer = () => {
+      drawer.classList.remove('open');
+      if (!document.body.classList.contains('mobile-menu-open')) {
+        backdrop.classList.remove('visible');
+      }
+    };
 
-        document.getElementById('openThemeDrawerBtn').addEventListener('click', openDrawer);
-        document.getElementById('mobileThemeBtn').addEventListener('click', openDrawer);
-        document.getElementById('closeThemeDrawerBtn').addEventListener('click', closeDrawer);
+    document.getElementById('openThemeDrawerBtn').addEventListener('click', openDrawer);
+    document.getElementById('mobileThemeBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeThemeDrawerBtn').addEventListener('click', closeDrawer);
 
-        document.getElementById('modeLightBtn').addEventListener('click', () => this.switchMode('light'));
-        document.getElementById('modeDarkBtn').addEventListener('click', () => this.switchMode('dark'));
+    document.getElementById('modeLightBtn').addEventListener('click', () => this.switchMode('light'));
+    document.getElementById('modeDarkBtn').addEventListener('click', () => this.switchMode('dark'));
 
-        backdrop.addEventListener('click', () => {
-            closeDrawer();
-            document.body.classList.remove('mobile-menu-open');
-            backdrop.classList.remove('visible');
-        });
+    backdrop.addEventListener('click', () => {
+      closeDrawer();
+      document.body.classList.remove('mobile-menu-open');
+      backdrop.classList.remove('visible');
+    });
 
-        document.getElementById('patternOpacitySlider').addEventListener('input', (e) => {
-            const pct = parseInt(e.target.value, 10);
-            this.currentOpacity = pct / 100;
-            document.getElementById('patternOpacityVal').textContent = `${pct}%`;
-            this.updateWallpaper();
-            this.persist();
-        });
+    document.getElementById('patternOpacitySlider').addEventListener('input', (e) => {
+      const pct = parseInt(e.target.value, 10);
+      this.currentOpacity = pct / 100;
+      document.getElementById('patternOpacityVal').textContent = `${pct}%`;
+      this.updateWallpaper();
+      this.persist();
+    });
 
-        document.getElementById('patternSizeSlider').addEventListener('input', (e) => {
-            const sz = parseInt(e.target.value, 10);
-            this.currentSize = sz;
-            document.getElementById('patternSizeVal').textContent = `${sz}px`;
-            this.updateWallpaper();
-            this.persist();
-        });
+    document.getElementById('patternSizeSlider').addEventListener('input', (e) => {
+      const sz = parseInt(e.target.value, 10);
+      this.currentSize = sz;
+      document.getElementById('patternSizeVal').textContent = `${sz}px`;
+      this.updateWallpaper();
+      this.persist();
+    });
 
-        const spSlider = document.getElementById('patternSpacingSlider');
-        if (spSlider) {
-            spSlider.addEventListener('input', (e) => {
-                const sp = parseInt(e.target.value, 10);
-                this.currentSpacing = sp;
-                document.getElementById('patternSpacingVal').textContent = `${sp}px`;
-                this.updateWallpaper();
-                this.persist();
-            });
-        }
-
-        const rotSlider = document.getElementById('patternRotationSlider');
-        if (rotSlider) {
-            rotSlider.addEventListener('input', (e) => {
-                const rot = parseInt(e.target.value, 10);
-                this.currentRotation = rot;
-                document.getElementById('patternRotationVal').textContent = `${rot}°`;
-                this.updateWallpaper();
-                this.persist();
-            });
-        }
-
-        document.getElementById('resetThemeBtn').addEventListener('click', () => {
-            this.applyPreset(this.presets[0], true, 'light');
-            this.onNotify('Tema padrão restaurado.');
-        });
-
-        document.getElementById('exportThemeBtn').addEventListener('click', () => {
-            const exportObj = {
-                id: 'meu-tema-custom',
-                name: 'Meu Tema Customizado',
-                pattern: this.currentPattern,
-                patternOpacity: this.currentOpacity,
-                patternSize: this.currentSize,
-                patternSpacing: this.currentSpacing,
-                patternRotation: this.currentRotation,
-                vars: this.currentVars
-            };
-            this.onCopy(JSON.stringify(exportObj, null, 2), 'Configuração do tema copiada!');
-        });
+    const spSlider = document.getElementById('patternSpacingSlider');
+    if (spSlider) {
+      spSlider.addEventListener('input', (e) => {
+        const sp = parseInt(e.target.value, 10);
+        this.currentSpacing = sp;
+        document.getElementById('patternSpacingVal').textContent = `${sp}px`;
+        this.updateWallpaper();
+        this.persist();
+      });
     }
+
+    const rotSlider = document.getElementById('patternRotationSlider');
+    if (rotSlider) {
+      rotSlider.addEventListener('input', (e) => {
+        const rot = parseInt(e.target.value, 10);
+        this.currentRotation = rot;
+        document.getElementById('patternRotationVal').textContent = `${rot}°`;
+        this.updateWallpaper();
+        this.persist();
+      });
+    }
+
+    document.getElementById('resetThemeBtn').addEventListener('click', () => {
+      this.applyPreset(this.presets[0], true, 'light');
+      this.onNotify('Tema padrão restaurado.');
+    });
+
+    document.getElementById('exportThemeBtn').addEventListener('click', () => {
+      const exportObj = {
+        id: 'meu-tema-custom',
+        name: 'Meu Tema Customizado',
+        pattern: this.currentPattern,
+        patternOpacity: this.currentOpacity,
+        patternSize: this.currentSize,
+        patternSpacing: this.currentSpacing,
+        patternRotation: this.currentRotation,
+        vars: this.currentVars
+      };
+      this.onCopy(JSON.stringify(exportObj, null, 2), 'Configuração do tema copiada!');
+    });
+  }
 };

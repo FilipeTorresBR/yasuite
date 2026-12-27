@@ -1,3 +1,4 @@
+/* ========================================================================== 3. CABEÇALHO EDITORIAL & BARRA DE ANCORAGEM RÁPIDA ========================================================================== */
 .page-header {
     margin-bottom: 24px;
     padding: 22px 24px;
@@ -5,6 +6,8 @@
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    width: 100%;
+    min-width: 0;
 }
 
 .page-title-row {
@@ -67,7 +70,7 @@
     background-color: var(--bg-surface);
 }
 
-/* ========================================================================== 4. SEÇÕES & GRID DE CALCULADORAS ========================================================================== */
+/* ========================================================================== 4. SEÇÕES & FLEXBOX DE CALCULADORAS ========================================================================== */
 .calc-section {
     margin-bottom: 28px;
     padding: 24px;
@@ -75,6 +78,8 @@
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    width: 100%;
+    min-width: 0;
 }
 
 .section-header {
@@ -97,23 +102,27 @@
 }
 
 .cards-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 20px;
-    align-items: start;
-}
-
-.card-span-full {
-    grid-column: 1 / -1;
+    align-items: stretch;
+    width: 100%;
 }
 
 .calc-card {
+    flex: 1 1 390px;
+    min-width: 0;
+    max-width: 100%;
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
     display: flex;
     flex-direction: column;
     scroll-margin-top: 24px;
+}
+
+.card-span-full {
+    flex: 1 1 100%;
 }
 
 .card-head {
@@ -129,6 +138,7 @@
     display: flex;
     align-items: flex-start;
     gap: 12px;
+    min-width: 0;
 }
 
 .symbol-box {
@@ -186,6 +196,7 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
+    flex: 1;
 }
 
 .inputs-stack {
@@ -198,6 +209,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    width: 100%;
 }
 
 .op-indicator {
@@ -221,6 +233,7 @@
 
 .text-input {
     width: 100%;
+    min-width: 0;
     height: 42px;
     padding: 0 13px;
     font-family: var(--font-mono);
@@ -293,6 +306,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     padding: 10px 14px;
     background-color: var(--bg-subtle);
     border: 1px solid var(--border-subtle);
@@ -324,6 +338,7 @@
     display: flex;
     flex-direction: column;
     gap: 2px;
+    min-width: 0;
 }
 
 .result-label {
@@ -376,12 +391,26 @@
     transform: scale(0.98);
 }
 
-/* ========================================================================== 5. FRAÇÕES, DATAS E PERÍODOS ========================================================================== */
+/* ========================================================================== 5. FRAÇÕES, DATAS E PERÍODOS (FLEXBOX) ========================================================================== */
 .fraction-layout {
-    display: grid;
-    grid-template-columns: 340px 1fr;
+    display: flex;
+    flex-wrap: wrap;
     gap: 24px;
-    align-items: start;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.fraction-layout>div:first-child {
+    flex: 1 1 280px;
+    min-width: 0;
+}
+
+.presets-groups {
+    flex: 2 1 380px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
 .fraction-manual-box {
@@ -401,12 +430,6 @@
     font-weight: 500;
 }
 
-.presets-groups {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
 .preset-group-title {
     font-size: 13px;
     font-weight: 600;
@@ -415,12 +438,14 @@
 }
 
 .chips-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 7px;
 }
 
 .chip-btn {
+    flex: 1 0 64px;
+    max-width: 96px;
     height: 38px;
     font-family: var(--font-mono);
     font-size: 13.5px;
@@ -451,6 +476,7 @@
     display: flex;
     align-items: center;
     width: 100%;
+    min-width: 0;
 }
 
 .date-field-wrap .text-input {
@@ -473,13 +499,15 @@
 }
 
 .dual-date-results {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    flex-wrap: wrap;
     gap: 12px;
     width: 100%;
 }
 
 .date-res-box {
+    flex: 1 1 180px;
+    min-width: 0;
     padding: 10px 12px;
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
@@ -502,9 +530,10 @@
     margin-top: 10px;
 }
 
+/* Lista de Diferença de Datas em Flexbox */
 .periods-header {
-    display: grid;
-    grid-template-columns: 1fr 1fr 100px 34px;
+    display: flex;
+    align-items: center;
     gap: 8px;
     font-size: 12.5px;
     font-weight: 600;
@@ -512,14 +541,35 @@
     padding-bottom: 4px;
 }
 
+.periods-header span:nth-child(1),
+.periods-header span:nth-child(2) {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.periods-header span:nth-child(3) {
+    flex: 0 0 92px;
+    text-align: right;
+}
+
+.periods-header span:nth-child(4) {
+    flex: 0 0 34px;
+}
+
 .period-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr 100px 34px;
-    gap: 8px;
+    display: flex;
     align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.period-row .date-field-wrap {
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 .period-badge {
+    flex: 0 0 92px;
     height: 42px;
     display: flex;
     align-items: center;
@@ -541,24 +591,32 @@
     background-color: var(--danger-soft);
 }
 
-/* ========================================================================== 6. TELA INICIAL (DASHBOARD CLEAN PARA YAS) & VIEW MODULAR ========================================================================== */
+.period-row>div:last-child {
+    flex: 0 0 34px;
+}
+
+/* ========================================================================== 6. TELA INICIAL (DASHBOARD CLEAN PARA YAS EM FLEXBOX) ========================================================================== */
 .home-dashboard {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    min-width: 0;
+    width: 100%;
 }
 
 .home-hero-card {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
-    padding: 26px 28px;
+    padding: 24px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 16px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    width: 100%;
+    min-width: 0;
 }
 
 .greeting-eyebrow {
@@ -570,7 +628,7 @@
 }
 
 .greeting-title {
-    font-size: 28px;
+    font-size: clamp(22px, 4vw, 28px);
     font-weight: 700;
     letter-spacing: -0.025em;
     color: var(--text-primary);
@@ -590,6 +648,7 @@
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     min-width: 170px;
+    max-width: 100%;
 }
 
 .clock-time {
@@ -614,22 +673,40 @@
     margin-top: 4px;
 }
 
+/* Widgets da Home (Calendário + Clima) em Flexbox */
 .home-widgets-grid {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    display: flex;
+    flex-wrap: wrap;
     gap: 20px;
     align-items: stretch;
+    width: 100%;
+    min-width: 0;
+}
+
+.home-widgets-grid>div:first-child {
+    flex: 1.15 1 340px;
+    min-width: 0;
+    display: flex;
+}
+
+.home-widgets-grid>div:last-child {
+    flex: 0.85 1 300px;
+    min-width: 0;
+    display: flex;
 }
 
 .widget-card {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
-    padding: 20px 22px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    height: 100%;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
@@ -649,160 +726,29 @@
     color: var(--text-primary);
 }
 
-.cal-nav-group {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
 
-.cal-nav-btn {
-    height: 30px;
-    min-width: 30px;
-    padding: 0 8px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-subtle);
-    background-color: var(--bg-subtle);
-    color: var(--text-primary);
-    font-family: inherit;
-    font-size: 12.5px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: border-color 0.15s, background-color 0.15s;
-}
+/* ========================================================================== 7. WIDGET DE PREVISÃO DO TEMPO & CENA METEOROLÓGICA ANIMADA ========================================================================== */
 
-.cal-nav-btn:hover {
-    border-color: var(--accent);
-    background-color: var(--bg-surface);
-}
-
-.cal-grid-weekdays,
-.cal-grid-days {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
-    text-align: center;
-}
-
-.cal-weekday {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--text-muted);
-    padding: 4px 0 8px;
-    text-transform: uppercase;
-}
-
-.cal-day {
-    aspect-ratio: 1 / 0.86;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-mono);
-    font-size: 13.5px;
-    font-variant-numeric: tabular-nums;
-    border-radius: var(--radius-sm);
-    color: var(--text-primary);
-    border: 1px solid transparent;
-    user-select: none;
-}
-
-.cal-day.other-month {
-    color: var(--text-muted);
-    opacity: 0.45;
-}
-
-.cal-day.today {
-    background-color: var(--accent);
-    color: var(--accent-fg);
-    font-weight: 700;
-}
-
-/* Widget de Previsão do Tempo */
-.weather-main {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin: 6px 0 18px;
-}
-
-.weather-icon-box {
-    width: 60px;
-    height: 60px;
-    border-radius: var(--radius-md);
-    background-color: var(--bg-subtle);
-    border: 1px solid var(--border-subtle);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 30px;
-    flex-shrink: 0;
-}
-
-.weather-temp {
-    font-family: var(--font-mono);
-    font-size: 34px;
-    font-weight: 700;
-    color: var(--text-primary);
-    line-height: 1;
-    letter-spacing: -0.03em;
-}
-
-.weather-desc {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text-secondary);
-    margin-top: 4px;
-}
-
-.weather-location {
-    font-size: 12.5px;
-    color: var(--text-muted);
-    margin-top: 2px;
-}
-
-.weather-metrics {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border-subtle);
-}
-
-.weather-metric-item {
-    background-color: var(--bg-subtle);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    padding: 8px 10px;
-}
-
-.weather-metric-label {
-    font-size: 11.5px;
-    color: var(--text-muted);
-}
-
-.weather-metric-val {
-    font-family: var(--font-mono);
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-top: 2px;
-}
-
-/* Atalhos Rápidos da Tela Inicial */
+/* Atalhos Rápidos da Tela Inicial em Flexbox */
 .home-shortcuts-card {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-lg);
-    padding: 20px 22px;
+    padding: 20px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    width: 100%;
+    min-width: 0;
 }
 
 .shortcuts-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 10px;
 }
 
 .shortcut-tile {
+    flex: 1 1 185px;
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -908,4 +854,26 @@
 .toast.show {
     opacity: 1;
     transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+
+    .calc-section,
+    .page-header,
+    .home-hero-card,
+    .widget-card,
+    .home-shortcuts-card {
+        padding: 16px;
+    }
+
+    .card-head,
+    .card-body,
+    .card-footer {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .calc-card {
+        flex-basis: 100%;
+    }
 }

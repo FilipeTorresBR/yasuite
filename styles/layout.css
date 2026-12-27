@@ -11,7 +11,10 @@
 
 .app-shell {
     display: flex;
+    flex-direction: row;
+    align-items: stretch;
     min-height: 100vh;
+    width: 100%;
     position: relative;
     z-index: 1;
 }
@@ -45,26 +48,27 @@
 
 /* Sidebar Esquerda */
 .sidebar {
-    position: fixed;
+    position: sticky;
     top: 0;
-    left: 0;
-    bottom: 0;
+    height: 100vh;
     width: var(--sidebar-width);
+    flex: 0 0 var(--sidebar-width);
     background-color: var(--bg-sidebar);
     border-right: 1px solid var(--border-subtle);
     display: flex;
     flex-direction: column;
     z-index: 50;
-    transition: width 0.22s cubic-bezier(0.2, 0, 0, 1), transform 0.22s cubic-bezier(0.2, 0, 0, 1);
+    transition: width 0.22s cubic-bezier(0.2, 0, 0, 1), flex-basis 0.22s cubic-bezier(0.2, 0, 0, 1), transform 0.22s cubic-bezier(0.2, 0, 0, 1);
     user-select: none;
 }
 
 body.sidebar-collapsed .sidebar {
     width: var(--sidebar-collapsed-width);
+    flex-basis: var(--sidebar-collapsed-width);
 }
 
 .sidebar-header {
-    height: 60px;
+    height: 75px;
     padding: 0 14px;
     display: flex;
     align-items: center;
@@ -79,11 +83,30 @@ body.sidebar-collapsed .sidebar {
     gap: 10px;
     overflow: hidden;
     white-space: nowrap;
+    min-width: 0;
+    flex: 1;
+    height: 54px;
+}
+
+.brand-logo-img {
+    height: 46px;
+    max-width: 165px;
+    width: auto;
+    object-fit: contain;
+    object-position: left center;
+    display: block;
+    transform: scale(var(--brand-scale, 1));
+    transform-origin: left center;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.brand:hover .brand-logo-img {
+    transform: scale(calc(var(--brand-scale, 1) * 1.03));
 }
 
 .brand-mark {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     border-radius: var(--radius-md);
     background-color: var(--accent);
     color: var(--accent-fg);
@@ -94,6 +117,11 @@ body.sidebar-collapsed .sidebar {
     font-size: 16px;
     flex-shrink: 0;
     letter-spacing: -0.03em;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.brand:hover .brand-mark {
+    transform: rotate(-6deg) scale(1.04);
 }
 
 .brand-text {
@@ -103,15 +131,28 @@ body.sidebar-collapsed .sidebar {
 }
 
 .brand-title {
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: -0.03em;
     color: var(--text-primary);
-    letter-spacing: -0.01em;
+    display: inline-flex;
+    align-items: baseline;
+    line-height: 1.15;
+}
+
+.brand-yas {
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.brand-suite {
+    font-weight: 400;
+    color: var(--text-primary);
 }
 
 .brand-sub {
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--text-muted);
+    margin-top: 1px;
 }
 
 body.sidebar-collapsed .brand-text {
@@ -267,18 +308,13 @@ body.sidebar-collapsed .nav-badge {
     flex-shrink: 0;
 }
 
-/* Container Principal (Direita) */
+/* Container Principal (Direita) em Flexbox puro */
 .main-wrapper {
-    flex: 1;
-    margin-left: var(--sidebar-width);
+    flex: 1 1 auto;
     display: flex;
     flex-direction: column;
     min-width: 0;
-    transition: margin-left 0.22s cubic-bezier(0.2, 0, 0, 1);
-}
-
-body.sidebar-collapsed .main-wrapper {
-    margin-left: var(--sidebar-collapsed-width);
+    width: 100%;
 }
 
 /* Topbar Mobile */
@@ -300,17 +336,14 @@ body.sidebar-collapsed .main-wrapper {
     max-width: 1160px;
     margin: 0 auto;
     padding: 28px 28px 64px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
 }
+
 
 /* Responsividade Global */
 @media (max-width: 960px) {
-
-    .cards-grid,
-    .fraction-layout,
-    .home-widgets-grid {
-        grid-template-columns: 1fr;
-    }
-
     .clock-widget {
         text-align: left;
         width: 100%;
@@ -323,8 +356,13 @@ body.sidebar-collapsed .main-wrapper {
     }
 
     .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
         transform: translateX(-100%);
         width: var(--sidebar-width) !important;
+        flex-basis: var(--sidebar-width) !important;
     }
 
     body.mobile-menu-open .sidebar {
@@ -350,17 +388,8 @@ body.sidebar-collapsed .main-wrapper {
         display: inline;
     }
 
-    .main-wrapper,
-    body.sidebar-collapsed .main-wrapper {
-        margin-left: 0;
-    }
-
     .content-container {
-        padding: 20px 16px 48px;
-    }
-
-    .dual-date-results {
-        grid-template-columns: 1fr;
+        padding: 16px 14px 48px;
     }
 
     .periods-header {
@@ -368,12 +397,17 @@ body.sidebar-collapsed .main-wrapper {
     }
 
     .period-row {
-        grid-template-columns: 1fr 1fr;
-        padding-bottom: 10px;
+        flex-wrap: wrap;
+        padding-bottom: 12px;
         border-bottom: 1px solid var(--border-subtle);
     }
 
+    .period-row .date-field-wrap {
+        flex: 1 1 130px;
+    }
+
     .period-badge {
+        flex: 1 1 auto;
         justify-content: center;
     }
 }

@@ -63,7 +63,6 @@ export function initPenalCalculator() {
     subBox.innerHTML = '';
     addSubRow();
     addSubRow();
-    addSubRow();
     calcSub();
   };
   document.getElementById('addSubBtn').addEventListener('click', addSubRow);
@@ -131,8 +130,6 @@ export function initPenalCalculator() {
   };
   const resetDiv = () => {
     divBox.innerHTML = '';
-    addDivRow();
-    addDivRow();
     addDivRow();
     divisorInp.value = '';
     calcDiv();
@@ -354,7 +351,7 @@ export function initPenalCalculator() {
       </div>
       <div class="period-badge">0a0m0d</div>
       <div style="display:flex; justify-content:center;">
-        ${idx >= 2 ? '<button type="button" class="btn-remove-row" title="Remover período">×</button>' : ''}
+        ${idx >= 2 ? '<button type="button" class="btn-remove-row" title="Remover período"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>' : ''}
       </div>
     `;
 
