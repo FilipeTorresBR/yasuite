@@ -10,7 +10,7 @@ export const PatternLibrary = {
   },
   juridico: {
     id: 'juridico',
-    name: 'Jurídico (§ / Balança)',
+    name: 'Jurídico',
     icon: `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-scale"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>`,
     buildSvg: (c) => `
       <svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220" fill="none" stroke="${c}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -333,10 +333,12 @@ export const ThemeManager = {
     {
       id: 'papel-grafite',
       name: 'Papel & Grafite',
-      brandImage: null,
+      brandImage: './images/yasuite.png',
+      favicon: './images/favicon.png',
+      brandScale: 0.9,
       brandMark: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l7 9 7-9"/><path d="M12 13v7"/><circle cx="17.5" cy="17.5" r="1.5" fill="currentColor" stroke="none"/></svg>`,
       brandSub: 'Suíte de Cálculos',
-      pattern: 'none',
+      pattern: 'juridico',
       patternOpacity: 0.04,
       patternSize: 140,
       patternSpacing: 0,
@@ -377,6 +379,7 @@ export const ThemeManager = {
       id: 'barbie',
       name: 'Barbie',
       brandImage: './images/yasuite-barbie.png',
+      favicon: './images/favicon-barbie.png',
       brandScale: 1.18,
       brandMark: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>`,
       brandSub: 'Dreamhouse Suite',
@@ -421,6 +424,7 @@ export const ThemeManager = {
       id: 'harry-potter',
       name: 'Harry Potter',
       brandImage: './images/yasuite-hp.png',
+      favicon: './images/favicon-hp.png',
       brandScale: 1.08,
       brandMark: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>`,
       brandSub: 'Hogwarts Edition',
@@ -465,6 +469,7 @@ export const ThemeManager = {
       id: 'one-piece',
       name: 'One Piece',
       brandImage: './images/yasuite-op.png',
+      favicon: './images/favicon-op.png',
       brandScale: 1.0,
       brandMark: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>`,
       brandSub: 'Grand Line Suite',
@@ -509,6 +514,7 @@ export const ThemeManager = {
       id: 'kuromi',
       name: 'Kuromi',
       brandImage: './images/yasuite-kuromi.png',
+      favicon: './images/favicon-kuromi.png',
       brandScale: 1.0,
       brandMark: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.5 17-.5-1-.5 1h1z"/><path d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="12" r="1"/></svg>`,
       brandSub: 'Gothic Punk Suite',
@@ -665,6 +671,7 @@ export const ThemeManager = {
     }
 
     this.updateWallpaper();
+    this.updateFavicon();
 
     document.querySelectorAll('[data-theme-var]').forEach(inp => {
       const key = inp.getAttribute('data-theme-var');
@@ -729,6 +736,27 @@ export const ThemeManager = {
       .replace(/'/g, '%27')
       .replace(/"/g, '%22');
     layer.style.backgroundImage = `url("data:image/svg+xml,${encoded}")`;
+  },
+
+  updateFavicon() {
+    let link = document.querySelector('link[rel~="icon"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'icon';
+      document.head.appendChild(link);
+    }
+
+    const activePreset = this.presets.find(p => p.id === this.currentThemeId);
+    if (activePreset && activePreset.favicon) {
+      link.type = 'image/png';
+      link.href = activePreset.favicon;
+    } else {
+      const bg = this.currentVars['--accent'] || '#1e293b';
+      const fg = this.currentVars['--accent-fg'] || '#ffffff';
+      const defaultSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="${bg}"/><path d="M9 8l7 9 7-9M16 17v7" stroke="${fg}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="22.5" cy="22.5" r="2" fill="${fg}"/></svg>`;
+      link.type = 'image/svg+xml';
+      link.href = `data:image/svg+xml,${encodeURIComponent(defaultSvg)}`;
+    }
   },
 
   syncControlsUI() {
