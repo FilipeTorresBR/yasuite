@@ -43,7 +43,6 @@ export const HomeView = {
               </span>
               <div>
                 <div class="shortcut-info-title">Soma de Prazos</div>
-                <div class="shortcut-info-sub">Unificar condenações</div>
               </div>
             </button>
             <button type="button" class="shortcut-tile" data-jump-card="card-subtracao">
@@ -52,7 +51,6 @@ export const HomeView = {
               </span>
               <div>
                 <div class="shortcut-info-title">Subtração</div>
-                <div class="shortcut-info-sub">Detração e comutação</div>
               </div>
             </button>
             <button type="button" class="shortcut-tile" data-jump-card="card-fracao">
@@ -61,7 +59,6 @@ export const HomeView = {
               </span>
               <div>
                 <div class="shortcut-info-title">Fração / LEP</div>
-                <div class="shortcut-info-sub">Progressão e livramento</div>
               </div>
             </button>
             <button type="button" class="shortcut-tile" data-jump-card="card-prazo-data">
@@ -70,7 +67,6 @@ export const HomeView = {
               </span>
               <div>
                 <div class="shortcut-info-title">Prazo + Data</div>
-                <div class="shortcut-info-sub">Término e datas-base</div>
               </div>
             </button>
             <button type="button" class="shortcut-tile" data-jump-card="card-diferenca-datas">
@@ -79,7 +75,6 @@ export const HomeView = {
               </span>
               <div>
                 <div class="shortcut-info-title">Diferença de Datas</div>
-                <div class="shortcut-info-sub">Períodos de prisão</div>
               </div>
             </button>
           </div>
